@@ -20,6 +20,38 @@ in `KNOWN_ISSUES.md`; the documentation map is `docs/README.md`.
 - Check `docs/model/model_physics_status.md`, `docs/DECISIONS.md`, and
   `KNOWN_ISSUES.md` before making claims about physics, switches, or open issues.
 
+## Agent runtime environment (2026-11-28)
+
+- **Host split:** OpenCode Desktop runs on Windows 11. Use the Desktop's
+  built-in WSL server for this repository; it runs OpenCode inside Ubuntu as
+  user `vlad`, so shell commands and MCP servers are native Linux processes.
+  Do not open this repository through the Windows UNC server for model work:
+  that path cannot run the native MCP commands.
+- **Paths:** from Ubuntu the project is
+  `~/Programing_work/vscode_work/iceberg-thermodynamic-model`; from Windows it
+  is
+  `\\wsl.localhost\Ubuntu\home\vlad\Programing_work\vscode_work\iceberg-thermodynamic-model`.
+- **OpenCode V2:** project config is `opencode.jsonc` (native V2 `permissions`,
+  `mcp.servers`, `plugins`). Full read/edit/shell/network autonomy is granted;
+  `.env` reads still ask. MCP: `context7` (remote), `github` (local
+  `mcp-server-github`), `fetch`, `sequential-thinking`, `filesystem` (native
+  Linux); `playwright` is disabled because `browse` drives the real Chrome.
+  The V1 backup is `opencode.jsonc.v1.bak`.
+- **Toolchain:** fpm 0.13.0-alpha, gfortran 15.2.0, NetCDF in `/usr/include`;
+  conda env `iceberg-thermodynamic-model` (Python 3.12.13, xarray 2026.7.0,
+  numpy 2.5.1, netCDF4 1.7.4, matplotlib 3.11.1). Node 24.19.0 is available at
+  `/home/vlad/.nvm/versions/node/v24.19.0/bin` for MCP servers.
+- **Code map:** `app/main.f90` is the coupled ocean/sea-ice + iceberg
+  orchestrator; `app/iceberg_run.f90` is the standalone Lagrangian run on
+  GLORYS12/ERA5. `src/iceberg*.f90` hold the iceberg state, geometry, forcing,
+  bulk thermodynamics, and dynamics; `src/voxel_*.f90` hold the Stage 12
+  voxel thermal core (Crank-Nicolson/PCG, enthalpy clamp, erosion/flush);
+  `src/thermodynamics.f90` is the sea-ice heat balance. Python is auxiliary:
+  `python/analysis/`, `python/plotting/`, `python/validation/`, `python/era5/`,
+  `python/reanalysis/`, `python/grid/`, `python/ice/`, `python/tides/`,
+  `python/tests/`. Post-processing is run-manifest driven; never glob all run
+  outputs.
+
 ## Before starting work
 
 1. Read `AGENTS.md`, `docs/README.md`, current `git status`, and the relevant

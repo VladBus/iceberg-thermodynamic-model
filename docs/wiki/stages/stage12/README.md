@@ -4,7 +4,7 @@ Stage 12 is the current scientific stage. This directory stores completed
 stage reports and their evidence; it is not the working directory for unfinished
 tasks. Stage 12.9a acquisition, Stage 12.10 voxel thermodynamics, the Stage 12.11/12.12/12.13 audits, the Stage 12.14 100^3 audit, the Stage 12.15 current-code Enderlin/drift-map rerun, the Stage 12.16 drift/ensemble/layer-drag/energy audit, the Stage 12.17 drag correction/final-run audit, the Stage 12.18 50 m grounded-in-place final-run audit, and the Stage 12.19 calved-geometry/energy/reference-run audit are complete;
 the acquisition manifests remain in `docs/validation/` as canonical provenance.
-Stage 12.21 forcing/region figures and Stage 12.22 Enderlin23 Taylor/bias validation are complete. Stage 12.22d (2026-11-20) closes the Stage 12 documentation set; active work is publication and the master's thesis (12.9b).
+Stage 12.21 forcing/region figures and Stage 12.22 Enderlin23 Taylor/bias validation are complete. Stage 12.22d (2026-11-20) consolidates the current Stage 12 documentation set; Stage 12 remains current and is not formally closed. Planned ocean warming/cooling sensitivity experiments against the 2020/2024 references are not yet run; active work is publication and the master's thesis (12.9b).
 
 > **Path note:** older planning notes in this directory preserve their original
 > wording and paths. Use this README and `docs/validation/INDEX.md` for current
@@ -32,7 +32,7 @@ Stage 12.21 forcing/region figures and Stage 12.22 Enderlin23 Taylor/bias valida
 | 12.12 | [`stage12.12_resolution_geometry_audit.md`](stage12.12_resolution_geometry_audit.md) | Resolution recovery, geometry correction, voxel/prism audit and fallback transparency |
 | 12.13 | [`stage12.13_voxel_prism_convergence_annual_readiness.md`](stage12.13_voxel_prism_convergence_annual_readiness.md) | Voxel-authoritative prism sync, vertical compaction, convergence/sensitivity audit, palettes/S plots and no annual promotion |
 | 12.14 | [`stage12.14_hindcast_convergence_annual_100cube.md`](stage12.14_hindcast_convergence_annual_100cube.md) | Enderlin blocked by missing site data; Richardson p=0.711; 100^3 2020/2024 strict-ocean 365-day runs; footprint/energy diagnostics |
-| 12.15 | [`stage12.15_enderlin_current_and_drift_maps.md`](stage12.15_enderlin_current_and_drift_maps.md) | Current-code Enderlin 190/190 (median ratio 0.540, Spearman 0.156); 2020/2024 drift maps; force-diagnostic CSV |
+| 12.15 | [`stage12.15_enderlin_current_and_drift_maps.md`](stage12.15_enderlin_current_and_drift_maps.md) | Current-code Enderlin 190/190; 2020/2024 drift maps; force-diagnostic CSV. The 12.15 metrics are superseded for validation by 12.22 (median 0.5437 after the 910 density correction) |
 | 12.16 | [`stage12.16_drift_diagnostics_ensemble_energy.md`](stage12.16_drift_diagnostics_ensemble_energy.md) | Drift-force audit (superseded drift conclusion), Enderlin baselines, 12-start 2024 ensemble, layer-resolved drag, energy ledger |
 | 12.17 | [`stage12.17_final_runs_and_figures.md`](stage12.17_final_runs_and_figures.md) | Literature form/skin drag, stable semi-implicit drag, final 100^3 2020/2024 runs and thesis figures |
 | 12.18 | [`stage12.18_final_runs_and_figures.md`](stage12.18_final_runs_and_figures.md) | 12-run 50 m final matrix, grounded-in-place mode, corrected 3D/GIF/map figures |

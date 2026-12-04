@@ -14,8 +14,9 @@ The main document on **how** the project is changed (what to do — in
 
 ## Resource discipline
 
-- The user's WSL2 instance has **20 GB RAM, 8 GB swap, and 12 logical CPUs**
-  (Ryzen 7 8845HS; user-reported on 2026-11-20). Run builds, full test
+- The user's WSL2 instance is configured with **20 GB RAM (19 GiB visible),
+  8 GB swap, and 12 logical CPUs** (Ryzen 7 8845HS; verified 2026-12-04).
+  Run builds, full test
   batteries, analyses, and data transfers one at a time as a practical policy;
   do not overlap expensive jobs.
 - Do not launch multiple downloads or broad recursive repository scans together.

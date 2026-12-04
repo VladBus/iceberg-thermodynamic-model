@@ -36,7 +36,7 @@ This file prevents literature references from being used more strongly than the 
 | Greenland fjord meltwater fluxes                        | inverse-U analysis rows, 10.8.2                                                                                                                                             | `enderinIcebergMeltwaterFluxes2016`             | VALIDATION                                                                                               |
 | Antarctic iceberg melt synthesis (review)               | rs-derived rows + context, 10.8.2                                                                                                                                           | `enderinAntarcticIcebergMeltRate2023`           | VALIDATION                                                                                               |
 | Giant-iceberg life expectancy                           | exclusion rationale; context only                                                                                                                                           | `orheimPhysicalCharacteristicsLife1980`         | CONTEXT                                                                                                  |
-| Calving-face melt rates                                 | explicitly excluded (not submarine melt), 10.8.2; source discussed in `docs/validation/stage10.8.2_observational_validation.md` §1                                          | (Rignot et al. 2010 — not in bibliography)      | CONTEXT/EXCLUDED                                                                                         |
+| Calving-face melt rates                                 | explicitly excluded (not submarine melt), 10.8.2; source discussed in `docs/wiki/stages/stage10/stage10.8.2_observational_validation.md` §1                                          | (Rignot et al. 2010 — not in bibliography)      | CONTEXT/EXCLUDED                                                                                         |
 
 ## Important scope statements
 
@@ -55,8 +55,7 @@ for the Stage 10.10/10.10.1 three-equation interface, which is implemented
 (`set_basal_melt_scheme(BASAL_MELT_SCHEME_THREE_EQUATION)` +
 `solve_three_equation_interface` in `src/iceberg_thermodynamics.f90`) and
 independently validated in the Stage 10.10 Fortran and Python test layers and
-report (`docs/validation/stage10.10_three_equation_interface.md` superseded by
-`docs/validation/stage10.10_three_equation_interface.md`). The implemented exchange
+report (`docs/wiki/stages/stage10/stage10.10_three_equation_interface.md`). The implemented exchange
 coefficients are the **U-based** J2010 Table 2 values
 (`K_T = sqrt(C_d)*Gamma_T = 1.1e-3`, `K_S = sqrt(C_d)*Gamma_S = 3.1e-5`);
 the melt-driven `u*`-based Stanton anchor St = 0.011 remains a documented
@@ -71,7 +70,7 @@ of Stage 10.6 remains the unchanged baseline for the non-selected paths.
 
 ### Stage 10.9 DOI verification
 
-The roles above for Weeks & Campbell 1973, Bigg 1997, Holland & Jenkins 1999, Jenkins & Nicholls 2010, FitzMaurice & Stern 2018, Cenedese & Straneo 2023 and Martin & Adcroft 2010 were confirmed by Crossref bibliographic verification in Stage 10.9 (`docs/validation/stage10.9_calibration_assessment.md` §9). No new bibliography keys were added.
+The roles above for Weeks & Campbell 1973, Bigg 1997, Holland & Jenkins 1999, Jenkins & Nicholls 2010, FitzMaurice & Stern 2018, Cenedese & Straneo 2023 and Martin & Adcroft 2010 were confirmed by Crossref bibliographic verification in Stage 10.9 (`docs/wiki/stages/stage10/stage10.9_calibration_assessment.md` §9). No new bibliography keys were added.
 
 ### Freezing point
 

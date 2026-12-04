@@ -23,9 +23,11 @@ current documentation and link to the later decision or report.
 - `stages/stage11/` contains all Stage 11 reports and evidence. Stage 11 is
   frozen as a research artifact; it is not a production-validated ocean. Its
   authoritative freeze record is in that folder.
-- `stages/stage12/` contains completed reports/evidence through Stage 12.8.
-  Stage 12.9 remains unfinished; its acquisition is in progress and its active
-  manifests stay in `docs/validation/` until the work closes.
+- `stages/stage12/` contains the Stage 12 report/evidence set consolidated
+  through 12.22d. Stage 12 is current, not formally closed; 12.9a acquisition
+  is complete, 12.9b thesis/publication work is active, and ocean
+  warming/cooling sensitivity experiments are planned but not yet run. The
+  acquisition manifests remain in `docs/validation/`.
 
 ## Cross-stage topics
 
@@ -37,7 +39,7 @@ download note was moved to `docs/archive/ERA5_download.md`.
 ## Related indexes
 
 - All archived stages: `INDEX.md`.
-- Current Stage 12.9 workspace: `../validation/INDEX.md`.
+- Current Stage 12 workspace and acquisition provenance: `../validation/INDEX.md`.
 - Current model description: `../model/README.md`.
 - Current assumptions and data sources: `../references/README.md`.
 - Superseded plans and provenance: `../archive/README.md`.

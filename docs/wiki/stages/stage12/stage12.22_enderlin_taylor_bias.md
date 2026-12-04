@@ -224,6 +224,8 @@ PNGs: `docs/wiki/stages/stage12/figures/stage12.22/`. PDF vectors:
 - **T1** Taylor, log10: 8 points (All, WAP, WAIS, CG, HG, SG, TG, WG); negative
   correlations displayed; normalized σ radial scale; r labels include negative
   values; CRMSE contours; constant-angle reliability line; marginal cluster CIs.
+  WAIS is drawn as an open triangle above the TG X because WAIS is the TG
+  region; both markers remain visible at the same coordinates.
 - **T2** same in linear space; reliability ceiling 0.9328.
 - **B1** log-log scatter; 1:1, ×2, ×10; region colour; uncertainty-scaled
   markers; N/median/r/Spearman with cluster CIs.
@@ -234,7 +236,8 @@ PNGs: `docs/wiki/stages/stage12/figures/stage12.22/`. PDF vectors:
   resamples whole `independence_group`s from the full group set, includes all
   their rows, and only then selects rows in the bin. No CI is drawn when a bin
   has fewer than two source groups. Individual icebergs and binned medians are
-  distinguished. The Y label is individual `log10(model/observed)`.
+  distinguished; the legend is placed below the panels so it never covers the
+  data points. The Y label is individual `log10(model/observed)`.
 - **B4** descriptive observed and modeled mean submarine melt for seven
   independence groups; **no confidence intervals** and no title.
 - **L1 skipped**: the basal/lateral literature tables contain lab, Sermilik,

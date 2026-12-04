@@ -309,8 +309,17 @@ def plot_taylor(stats_by, space, out_stem):
             continue
         sn = s[skey]; r = np.clip(s[rkey], -1, 1)
         x, y = taylor_xy(r, sn)
-        ax.scatter([x], [y], s=55, marker=markers[i % len(markers)], color=colors[i],
-                   edgecolor="white", linewidth=.5, zorder=5)
+        marker = markers[i % len(markers)]
+        if key == "WAIS":
+            # WAIS and TG occupy the same coordinates because WAIS is the TG
+            # region. Keep WAIS as an open triangle above the TG X so both
+            # markers remain visible without changing either statistic.
+            ax.scatter([x], [y], s=82, marker=marker, facecolors="none",
+                       edgecolors=colors[i], linewidth=1.5, zorder=8)
+        else:
+            ax.scatter([x], [y], s=55, marker=marker, color=colors[i],
+                       edgecolor="white", linewidth=.5,
+                       zorder=7 if key == "TG" else 5)
         tkey = "taylor_log" if space == "log10" else "taylor_linear"
         lo_x, hi_x = s.get(f"ci_low_{tkey}_x"), s.get(f"ci_high_{tkey}_x")
         lo_y, hi_y = s.get(f"ci_low_{tkey}_y"), s.get(f"ci_high_{tkey}_y")
@@ -318,9 +327,11 @@ def plot_taylor(stats_by, space, out_stem):
             ax.errorbar([x], [y], xerr=[[max(0, x - lo_x)], [max(0, hi_x - x)]],
                         yerr=[[max(0, y - lo_y)], [max(0, hi_y - y)]],
                         fmt="none", ecolor=colors[i], elinewidth=.8, capsize=2, zorder=4)
+        face = "none" if key == "WAIS" else colors[i]
         handles.append(Line2D([0], [0], marker=markers[i % len(markers)], color="none",
-                              markerfacecolor=colors[i], markeredgecolor="white",
-                              markersize=6, label=f"{key} (n={s.get('n')})"))
+                              markerfacecolor=face, markeredgecolor=colors[i],
+                              markeredgewidth=1.2, markersize=7,
+                              label=f"{key} (n={s.get('n')})"))
     # observed point on the axis
     ax.scatter([1], [0], marker="*", s=180, color="k", zorder=6, label="Observed")
     # Reliability ceiling: a constant-correlation ray, not a constant-radius arc.
@@ -517,9 +528,19 @@ def make_figures(d, stats_by, overall):
         ax.set_xlabel(lab); ax.set_ylabel("log10(model/observed)")
         ax.text(.03, .94, title.split(" ")[0], transform=ax.transAxes, fontsize=8, fontweight="bold")
         ax.grid(alpha=.2)
-    axs[0, 0].scatter([], [], s=12, color="0.45", alpha=.5, label="individual")
-    axs[0, 0].plot([], [], "o-", color="0.25", ms=4, label="binned median; 95% group CI")
-    axs[0, 0].legend(fontsize=6, frameon=False, loc="lower left")
+    b3_handles = [
+        Line2D([0], [0], marker="o", linestyle="none", markerfacecolor="C0",
+               markeredgecolor="C0", markersize=5, label="WAP"),
+        Line2D([0], [0], marker="o", linestyle="none", markerfacecolor="C3",
+               markeredgecolor="C3", markersize=5, label="WAIS"),
+        Line2D([0], [0], marker="o", linestyle="none", markerfacecolor="0.45",
+               markeredgecolor="none", markersize=4, label="individual"),
+        Line2D([0], [0], marker="o", color="0.25", markersize=4,
+               label="binned median; 95% group CI"),
+    ]
+    fig.legend(b3_handles, [h.get_label() for h in b3_handles],
+               loc="lower center", bbox_to_anchor=(.5, .005), ncol=4,
+               frameon=False, fontsize=6)
     axs[1, 1].boxplot([d.loc[d.region == r, "log10_ratio"].values for r in REGIONS],
                       tick_labels=list(REGIONS), widths=.5, patch_artist=True,
                       boxprops=dict(facecolor="0.85"), medianprops=dict(color="C1"))
@@ -527,7 +548,7 @@ def make_figures(d, stats_by, overall):
     axs[1, 1].set_ylabel("log10(model/observed)")
     axs[1, 1].text(.03, .94, "(d)", transform=axs[1, 1].transAxes, fontsize=8, fontweight="bold")
     axs[1, 1].grid(alpha=.2, axis="y")
-    fig.subplots_adjust(left=.09, right=.97, bottom=.10, top=.93, wspace=.28, hspace=.32)
+    fig.subplots_adjust(left=.09, right=.97, bottom=.16, top=.93, wspace=.28, hspace=.32)
     save_fig(fig, FIG / "B3_bias_diagnostics.png")
 
     # B4 group means

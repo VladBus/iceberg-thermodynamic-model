@@ -63,7 +63,7 @@ versioned, because regression tests and CI need them and they are small.
 | Stage 10.18B lateral-melt observations | lateral-melt observational constraint (17 cases, 9 sources) | `data/validation/observations/iceberg_lateral_melt_observations*.csv` + `_provenance.md` | RH80, Enderlin14, Schild21, Enderlin23, Moyer19 (see provenance) | manual curation from fetched primary texts | `test_observational_constraint.py` |
 | Stage 10.18C reanalysis | corrected observational reanalysis (18 rows, explicit independence/velocity classes) | `data/validation/observations/stage10.18c/{observations,sources}.csv` + `provenance.md` | same sources, methodological corrections applied | manual re-analysis | `test_stage10_18c_observations.py` |
 | **Stage 10.18D per-iceberg Enderlin23** | per-iceberg melt/draft/geometry population (743 icebergs, 15 sites) | `data/validation/observations/stage10.18d/enderlin23_per_iceberg.csv` + `sources.csv` + `provenance.md` | **USAP-DC 10.15784/601679** (`Antarctic-iceberg-csvs.zip`), CC BY 4.0 | **direct HTTP POST** to the USAP-DC zip endpoint (page JS reCAPTCHA not enforced); inner zip MD5 `821bed51660957b65a896c42fb88a057`; raw archive **NOT** in git (see §3) | `test_stage10_18d_per_iceberg.py` |
-| **Stage 12 Enderlin23 validation copy** | stable copy for voxel-model validation | `data/validation/observations/enderlin23/` (`enderlin23_per_iceberg.csv`, `provenance.md`, `sources.csv`, `SHA256SUMS`, `README.md`) | same as Stage 10.18D | copy of the derived CSV; raw archive not duplicated | `test_stage10_18d_per_iceberg.py` |
+| **Stage 12 Enderlin23 validation copy** | stable copy for voxel-model validation; used by Stage 12.22 | `data/validation/observations/enderlin23/` (`enderlin23_per_iceberg.csv`, `provenance.md`, `sources.csv`, `SHA256SUMS`, `README.md`) | same as Stage 10.18D | copy of the derived CSV; raw archive not duplicated | `test_stage10_18d_per_iceberg.py` |
 
 ---
 
@@ -157,7 +157,7 @@ Full detail: `docs/model/model_equation_ledger.md`, `AGENTS.md` (Unit Systems).
 | EN4 | `docs/wiki/stages/stage07/Stage7.7_Ocean_Dataset_Selection.md`, `Stage7.7_Realistic_Ocean_Initialisation.md`; reader `src/initial_ocean_reader.f90` |
 | IBCAO | `docs/wiki/stages/stage07/Stage7.6A_IBCAO_real_grid_reconstruction.md`, `Stage7.6B_Real_grid_input_reconstruction.md`; builder `python/grid/build_real_grid_inputs.py` |
 | OSI-SAF SIC / C3S SIT | `docs/wiki/stages/stage07/Stage7.6C.1_Real_ice_initialization.md` |
-| Observations 10.8.2 / 10.18B / 10.18C / 10.18D | `docs/validation/INDEX.md` (active Stage 10) + the per-stage provenance files in `data/validation/observations/` |
+| Observations 10.8.2 / 10.18B / 10.18C / 10.18D | the Stage 10 report index (`docs/wiki/stages/stage10/README.md`) + the per-stage provenance files in `data/validation/observations/` |
 
 ## 6. Policy notes
 

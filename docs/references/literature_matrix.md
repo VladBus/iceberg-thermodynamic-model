@@ -1,6 +1,6 @@
 # Literature-to-Model Matrix
 
-**Scope:** current repository state through Stage 10.10.1 (three-equation salt-balance correction).
+**Scope:** Stage 10-era literature-to-model matrix through Stage 10.10.1. It is kept for equation provenance; Stage 12 current-model references and validation limitations are in `docs/references/Iceberg/Iceberg_Model_Current_State.tex` and `docs/wiki/stages/stage12/`.
 
 The matrix is deliberately selective: a Zotero record is not automatically a model reference. The role describes how a source is used or should be used in the scientific documentation.
 
@@ -49,7 +49,7 @@ The matrix is deliberately selective: a Zotero record is not automatically a mod
 
 The curated bibliography already contains important iceberg references including Bigg et al. (1997), NEMO-ICB/Marsh et al. (2015), FitzMaurice, Cenedese & Straneo (2018), Cenedese & Straneo (2023), and regional Arctic iceberg studies. These should be used for literature review, comparison, and future validation rather than retroactively being treated as sources for equations they do not actually establish.
 
-## Current physical blocks
+## Physical blocks at Stage 10.10.1
 
 | Block                              | Current implementation                                                                                                                                  | Literature status                                                                                         | Scientific classification                                                                |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
@@ -78,8 +78,8 @@ Exact dataset citations and machine-independent acquisition metadata belong in t
 
 ## Metadata audit
 
-The original Zotero collection contains 127 records. One incomplete Keghouche record is a duplicate of `keghoucheModelingDynamicsThermodynamics2010` and is excluded from the repository bibliography. The repository bibliography therefore retains 126 original records and adds 19 verified references required by the current model documentation (11 from the earlier stages, 8 JSON/DOI-verified additions from Stage 10.8.2: Enderlin & Hamilton 2014, Enderlin et al. 2016, Enderlin et al. 2023, Josberger & Neshyba 1980, Keys & Williams 1984, Neshyba & Josberger 1980, Orheim 1980, Schild et al. 2021), giving **145 unique records**. The legacy misspelled key `russefl-headMELTINGFREEDRIFTINGICEBERGS` is retained for citation compatibility but its record was corrected (author, journal, volume, DOI; see `references.bib`).
+The original Zotero collection contains 127 records. One incomplete Keghouche record is a duplicate of `keghoucheModelingDynamicsThermodynamics2010` and is excluded from the repository bibliography. The repository bibliography therefore retains 126 original records and adds 19 verified references required by the current model documentation (11 from the earlier stages, 8 JSON/DOI-verified additions from Stage 10.8.2: Enderlin & Hamilton 2014, Enderlin et al. 2016, Enderlin et al. 2023, Josberger & Neshyba 1980, Keys & Williams 1984, Neshyba & Josberger 1980, Orheim 1980, Schild et al. 2021), giving **156 unique records** in the current repository bibliography. The earlier 145 count is superseded. The legacy misspelled key `russefl-headMELTINGFREEDRIFTINGICEBERGS` is retained for citation compatibility but its record was corrected (author, journal, volume, DOI; see `references.bib`).
 
-Stage 10.9 additionally confirmed via Crossref the DOIs of Weeks & Campbell 1973, Bigg 1997, Holland & Jenkins 1999, Jenkins, Nicholls & Corr 2010, FitzMaurice & Stern 2018, Cenedese & Straneo 2023 and Martin & Adcroft 2010 (all already present as keys, so the record count is unchanged at 145); see `docs/validation/stage10.9_calibration_assessment.md` §9.
+Stage 10.9 additionally confirmed via Crossref the DOIs of Weeks & Campbell 1973, Bigg 1997, Holland & Jenkins 1999, Jenkins, Nicholls & Corr 2010, FitzMaurice & Stern 2018, Cenedese & Straneo 2023 and Martin & Adcroft 2010 (all already present as keys; the current `references.bib` count is 156); see `docs/wiki/stages/stage10/stage10.9_calibration_assessment.md` §9.
 
 The local `work_references.bib` may retain Zotero `file` paths for PDF lookup. Those paths are intentionally absent from the repository-facing bibliography because they are machine-specific and not reproducible.

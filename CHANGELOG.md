@@ -7,6 +7,21 @@ Decisions —
 `docs/DECISIONS.md`, physics status — `docs/model/model_physics_status.md`.
 Full commit list — `git log`.
 
+## Stage 12 documentation consolidation (2026-12-04)
+
+- Corrected the current status to **Stage 12 current, not formally closed**:
+  documentation is consolidated through 12.22d, while planned ocean
+  warming/cooling sensitivity experiments against 2020/2024 references remain
+  unrun.
+- Updated current model/reference/validation/wiki navigation, the resource
+  description for the 20 GB / 8 GB swap / 12-vCPU WSL2 configuration, and the
+  model status/date.
+- Clarified diagnostic energy-ledger limits, current Enderlin validation
+  provenance, bibliography count, data-source links, and the Stage 12 report
+  index.
+- Repaired T1 WAIS/TG marker overlap and moved the B3 legend outside the data
+  area; no physics, constants, model runs, or numerical results were changed.
+
 ## Documentation architecture audit (2026-11-05)
 
 - Rewrote `KNOWN_ISSUES.md` as one consistent N/T/Q register with unique IDs,

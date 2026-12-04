@@ -23,7 +23,7 @@ README.md (project overview)
 
 | Need | Authoritative document |
 | --- | --- |
-| Current active work (12.9b thesis; 12.9a acquisition and 12.10–12.20 model work complete) | [`validation/INDEX.md`](validation/INDEX.md) |
+| Current active work (12.9b thesis/publication; Stage 12 documentation through 12.22d; future ocean-sensitivity experiments planned) | [`validation/INDEX.md`](validation/INDEX.md) |
 | Current physics, switches, and limitations | [`model/model_physics_status.md`](model/model_physics_status.md) |
 | Equations, units, and sign conventions | [`model/model_equation_ledger.md`](model/model_equation_ledger.md) |
 | Model narrative | [`model/model_description.md`](model/model_description.md) |
@@ -100,5 +100,5 @@ artifacts are reported separately.
    record corrections in current model documentation and `DECISIONS.md`.
 4. Update incoming references and indexes whenever a document moves or is
    renamed. Do not use the archive or wiki as a substitute for current status.
-5. Work within the WSL2 memory budget: avoid parallel downloads, builds,
+5. Work within the configured WSL2 resources: avoid parallel downloads, builds,
    analyses, and broad repository scans. See `../RULES.md`.

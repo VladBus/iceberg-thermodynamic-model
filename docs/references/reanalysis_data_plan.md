@@ -1,11 +1,14 @@
 # Reanalysis Data Plan — Stage 12.1
 
-**Status:** Stage 12.1 reconnaissance and Stage 12.2 reader are complete; Stage
-12.8's fallback-forcing matrix is the latest completed validation. The
-**12.9a daily-forcing acquisition is COMPLETE (2026-11-07)**: 24/24 months for
-ERA5, GLORYS12, and WAM. No further downloads are needed. Stage 12.9b thesis
-writing is GO with fallback labeling. See
-`docs/validation/INDEX.md` for current stage status.
+**Status:** Stage 12.1 reconnaissance and Stage 12.2 reader are complete;
+Stage 12 is current and not formally closed. Stage 12.8 is exploratory
+fallback-forcing validation; Stage 12.22 is validation only, without
+calibration. The **12.9a daily-forcing acquisition is COMPLETE (2026-11-07)**:
+24/24 months for ERA5, GLORYS12, and WAM. No further downloads are needed.
+Stage 12.9b thesis/publication work is active. Planned ocean warming/cooling
+sensitivity experiments against the 2020/2024 references have not been run.
+See `docs/validation/INDEX.md` for current work and
+`docs/wiki/stages/stage12/README.md` for the report map.
 **Stage 12.11 local readiness:** annual daily files exist for ERA5 and GLORYS12
 for both 2020 and 2024, built from the local monthly files; the audit is in
 `docs/validation/stage12.11_data_audit.json`. WAM remains on its native rotated

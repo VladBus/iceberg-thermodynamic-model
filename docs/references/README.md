@@ -23,7 +23,7 @@ The current committed bibliography contains **156 entries** (`grep -c '^@' docs/
 
 ## Current model references
 
-The Stage 10 modernization currently relies most directly on literature covering:
+The current model literature foundation, used across the Stage 10–12 work, covers:
 
 - solar geometry and radiation: Spencer (1971);
 - atmospheric thermodynamics and ice saturation: Murphy & Koop (2005);
@@ -32,7 +32,8 @@ The Stage 10 modernization currently relies most directly on literature covering
 - iceberg basal melt: Weeks & Campbell (1973), FitzMaurice & Stern (2018), and related iceberg studies;
 - ice-ocean thermodynamic parameterization: Holland & Jenkins (1999), Jenkins et al. (2010);
 - iceberg dynamics/thermodynamics and coupled modelling: Bigg et al. (1997), Martin & Adcroft (2010), NEMO-ICB literature;
-- observational and laboratory context: Cenedese & Straneo (2023), FitzMaurice et al. (2018), and the user's regional/observational sources.
+- observational and laboratory context: Cenedese & Straneo (2023), FitzMaurice et al. (2018), and the user's regional/observational sources;
+- Stage 12 validation: Enderlin et al. (2023) and the curated observational datasets documented in `data_sources.md`.
 
 ## Data provenance
 

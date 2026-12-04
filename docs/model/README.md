@@ -18,13 +18,16 @@ or historical reports. History lives in `docs/wiki/`.
 - **Stage 11 — FROZEN** research artifact (D-51, tag `stage11-final-frozen`;
   see `../wiki/stages/stage11/STAGE11_FREEZE.md`). The prognostic ocean is **not** a
   production-validated ocean (N²/tides/90-day gates unresolved).
-- **Stage 12 — active**, offline/prescribed reanalysis forcing for a voxel
-  iceberg (D-51). Stage 12.8's Barents matrix is the latest completed validation
-  stage; 12.9a daily-forcing acquisition is complete and 12.9b thesis writing
-  is GO with fallback labeling. Do not infer quantitative daily-forcing
-  validation from the fallback runs. See
-  `../references/reanalysis_data_plan.md` and
-  `../validation/INDEX.md`.
+- **Stage 12 — CURRENT, not formally closed**, offline/prescribed reanalysis
+  forcing for a voxel iceberg (D-51). The current documentation set is
+  consolidated through 12.22d: 12.8 is exploratory fallback forcing; 12.9a
+  acquisition is complete; 12.10–12.20 added the voxel/geometry/energy and
+  reference-run audits; 12.21 produced the forcing figures; 12.22 is
+  Enderlin23 validation only. Do not infer quantitative daily-forcing or
+  production validation. Planned ocean warming/cooling sensitivity experiments
+  against the 2020/2024 references have not been run. Active work is 12.9b
+  thesis/publication. See `../references/reanalysis_data_plan.md`,
+  `../validation/INDEX.md`, and `../wiki/stages/stage12/README.md`.
 
 ## Related directories
 

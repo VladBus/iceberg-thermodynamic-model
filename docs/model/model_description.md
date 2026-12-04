@@ -15,7 +15,7 @@ production-validated ocean.
 | Stage 11 prognostic ocean/sea-ice | **FROZEN** research artifact (D-51) | Numerical cross-check only; not production-validated |
 | Stage 12 voxel iceberg | **Active science path** | Per-voxel temperature/ice fraction, CN conduction, three-equation interface, geometry-driven drift |
 | Stage 12 reanalysis forcing | **Active, offline/prescribed** | GLORYS12 ocean and ERA5 atmosphere; one-way coupling |
-| Stage 11 + Stage 12 validation | Completed through Stage 12.8 | Exploratory/fallback results only where stated |
+| Stage 11 + Stage 12 validation | Stage 12 current; documentation through 12.22d | Exploratory/fallback results only where stated; Stage 12 not formally closed |
 
 This document is the narrative model description. The authoritative
 mathematical specification is [`model_equation_ledger.md`](model_equation_ledger.md);
@@ -23,18 +23,18 @@ block maturity and switches are in [`model_physics_status.md`](model_physics_sta
 decisions are in [`../DECISIONS.md`](../DECISIONS.md). Stage 12 reports are in
 [`../wiki/stages/stage12/`](../wiki/stages/stage12/).
 
-**Current status.** Stage 12.8 is the latest completed published validation.
-Its Barents matrix used monthly-mean GLORYS and a constant atmosphere; drift and
-lifetime are lower bounds, not daily-forcing validation. Stage 12.9a
-daily-forcing acquisition is complete; **12.9b thesis writing** is GO with
-explicit fallback labeling. Stage 12.10 improved the voxel boundary/geometry
-diagnostics, and Stage 12.11 audited the 2020/2024 readiness: the 2024 run melts
-out before year end and the 2020 annual run has substantial land-forcing
-fallback warnings, so neither is a publication-quality full-year experiment.
-Stage 12.12 restored the 1 m / 100^3 reference grid as the scientific target;
-8^3 / 12.5 m remains a convergence/test grid only, and resolution convergence
-is not yet fully demonstrated.
-Stage 12 is not an operationally validated forecast system.
+**Current status.** Stage 12 is the current scientific path but is **not
+formally closed**. The documentation set is consolidated through 12.22d.
+Stage 12.8 is an exploratory Barents matrix using monthly-mean GLORYS and a
+constant atmosphere; its drift and lifetime are lower bounds, not daily-forcing
+validation. Stage 12.9a acquisition is complete; 12.9b thesis/publication work
+is active. Stages 12.10–12.20 added voxel-boundary, geometry, energy,
+calving, reference-run and figure audits; 12.21 produced the forcing figures;
+12.22 compared the existing 190-case Enderlin23 hindcast with observations
+(8^3/12.5 m, prescribed trajectories, seven independence groups). Planned ocean
+warming/cooling sensitivity experiments against the 2020/2024 references have
+not been run. The 1 m / 100^3 grid remains the scientific target; 8^3/12.5 m is
+a test grid. Stage 12 is not an operationally validated forecast system.
 
 ## 2. Grid and coordinates
 
@@ -221,8 +221,7 @@ handled by `python/analysis/plot_voxel_results.py`.
 Internal tests establish implementation consistency, conservation identities,
 and regression behaviour. They do not establish observational validity. The
 Stage 12.7a Enderlin23 hindcast is a controlled comparison, not a calibration;
-Stage 12.8 is an exploratory fallback-forcing matrix; Stage 12.9 thesis writing
-may use those results only with explicit fallback labeling.
+Stage 12.8 is an exploratory fallback-forcing matrix; Stage 12.22 is validation only, without calibration. Thesis/publication text may use the fallback results only with explicit labeling and must not claim coupled observational validation.
 
 ## 11. Current limitations
 

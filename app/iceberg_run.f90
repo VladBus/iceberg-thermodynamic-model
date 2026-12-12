@@ -62,7 +62,7 @@ program iceberg_run
     integer, allocatable :: rgrnd(:)
     real(8), allocatable :: fbt(:), fblat(:), fblon(:), fsel_lat(:), fsel_lon(:)
     real(8), allocatable :: fbr(:), fbd(:), fbtm(:), fbs(:), fbu(:), fbv(:)
-    real(8), allocatable :: traj_t(:), traj_lat(:), traj_lon(:)
+    real(8), allocatable :: traj_t(:), traj_lat(:), traj_lon(:), traj_u(:), traj_v(:)
     integer, parameter :: MAXSNAP = 3
     real(8), allocatable :: snap_time(:), snap_mass(:), snap_draft(:)
     real(8), allocatable :: snap_T(:,:,:,:), snap_phi(:,:,:,:), snap_sb(:,:,:,:), snap_tb(:,:,:,:,:)
@@ -73,19 +73,21 @@ program iceberg_run
     real(8) :: vdx, vdy, vdz
     character(len=512) :: out_nc, vox_nc, daily, static, era5f, wavef, trajf, arg
     integer :: nrec, irec, ncid, dimt, vt, vla, vlo, vma, vdr, vti, stt, nfb
-    integer :: nargs, istat, ii, jj, iarg, pos_arg, ntraj, start_date, nsum, cg, clips, rl
+    integer :: nargs, istat, ii, jj, iarg, pos_arg, ntraj, start_date, nsum, cg, clips, rl, iprof
     logical :: ok, gok, have_era5, prescribed, warned_nearest, strict_ocean
-    logical :: stop_on_grounding, grounded_in_place
-    real(8) :: epoch, lat_use, lon_use, sum_b, sum_l, sum_s, sum_v, sum_w, sum_a, sum_tf, vol0
+    logical :: stop_on_grounding, grounded_in_place, traj_has_velocity, track_atmosphere
+    real(8) :: epoch, lat_use, lon_use, u_prescribed, v_prescribed
+    real(8) :: sum_b, sum_l, sum_s, sum_v, sum_w, sum_a, sum_tf, vol0
     real(8) :: e8, f8, f_lat, f_lon, f_dist
     integer :: ngr, ncalved
     real(8), allocatable :: grt(:), grlat(:), grlon(:), grflat(:), grflon(:), grdist(:), grdraft(:), grbathy(:)
-    real(8) :: force_lat, force_lon, force_dist, bathy_use
+    real(8) :: force_lat, force_lon, force_dist, bathy_use, ocean_temp_offset
+    real(4) :: temp_candidate, tf_check
     logical :: was_grounded, force_in_place
 
     nargs = command_argument_count()
     if (nargs < 8) then
-        print *, 'Usage: iceberg_run lat0 lon0 L W H days dt out.nc [daily] [static] [era5]'
+        print *, 'Usage: iceberg_run lat0 lon0 L W H days dt out.nc [daily] [static] [era5] [--ocean-temp-offset C] [--track-atmosphere]'
         stop 2
     end if
     call get_arg(1, arg); read (arg, *) lat0
@@ -97,9 +99,12 @@ program iceberg_run
     call get_arg(7, arg); read (arg, *) dt
     call get_arg(8, arg); out_nc = trim(arg)
     daily = DEF_DAILY; static = DEF_STATIC; era5f = ''; wavef = ''; trajf = ''
+    ocean_temp_offset = 0.0d0
+    track_atmosphere = .false.
     epoch = EPOCH_2020; start_date = 20200101; pos_arg = 0
     strict_ocean = .false.; stop_on_grounding = .false.; grounded_in_place = .false.
     snapshot_days = 0
+    traj_has_velocity = .false.
     iarg = 9
     do while (iarg <= nargs)
         call get_arg(iarg, arg)
@@ -116,6 +121,21 @@ program iceberg_run
         case ('--prescribed_trajectory')
             iarg = iarg + 1
             if (iarg <= nargs) call get_arg(iarg, trajf)
+        case ('--ocean-temp-offset')
+            iarg = iarg + 1
+            if (iarg <= nargs) then
+                call get_arg(iarg, arg)
+                read (arg, *, iostat=istat) ocean_temp_offset
+                if (istat /= 0) then
+                    print *, 'ERROR: invalid --ocean-temp-offset value: ', trim(arg)
+                    stop 2
+                end if
+            else
+                print *, 'ERROR: --ocean-temp-offset requires a value in deg C'
+                stop 2
+            end if
+        case ('--track-atmosphere')
+            track_atmosphere = .true.
         case ('--epoch')
             iarg = iarg + 1
             if (iarg <= nargs) then; call get_arg(iarg, arg); read (arg, *) epoch; end if
@@ -134,6 +154,12 @@ program iceberg_run
         iarg = iarg + 1
     end do
     prescribed = len_trim(trajf) > 0
+    if (abs(ocean_temp_offset) > 1.0d-12) then
+        print '(a,f10.5,a)', 'iceberg_run: ocean temperature offset = ', ocean_temp_offset, ' deg C'
+    end if
+    if (track_atmosphere .and. prescribed) then
+        print *, 'iceberg_run: ERA5 atmosphere sampled at prescribed position'
+    end if
 
     inquire (file=trim(daily), exist=ok)
     if (.not. ok) then
@@ -160,12 +186,14 @@ program iceberg_run
                       real(lat0, 4), real(lon0, 4), 0.0, 0.0)
     st%T_ice = -10.0d0
     if (prescribed) then
-        call read_trajectory(trim(trajf), traj_t, traj_lat, traj_lon, ntraj)
+        call read_trajectory(trim(trajf), traj_t, traj_lat, traj_lon, traj_u, traj_v, &
+                             ntraj, traj_has_velocity)
         if (ntraj < 2) then
             print *, 'ERROR: trajectory needs >=2 rows: ', trim(trajf)
             stop 1
         end if
-        print '(a,i0,a,a)', 'iceberg_run: prescribed trajectory rows=', ntraj, ' file=', trim(trajf)
+        print '(a,i0,a,l1,a,a)', 'iceberg_run: prescribed trajectory rows=', ntraj, &
+            ' velocity columns=', traj_has_velocity, ' file=', trim(trajf)
     end if
 
     have_era5 = .false.
@@ -203,7 +231,8 @@ program iceberg_run
         draft = st%H*real(RHO_ICE, 8)/real(RHO_WATER, 8)
         if (voxel_geometry_active()) draft = real(voxel_geometry_draft(), 8)
         lat_use = st%latitude; lon_use = st%longitude
-        if (prescribed) call traj_at(t, lat_use, lon_use)
+        u_prescribed = 0.0d0; v_prescribed = 0.0d0
+        if (prescribed) call traj_at(t, lat_use, lon_use, u_prescribed, v_prescribed)
 
         ! IBCAO depth at current lat/lon (nearest grid cell); prescribed mode skips it.
         depth = 1.0d6
@@ -264,8 +293,31 @@ program iceberg_run
             exit
         end if
 
+        ! Stage 13 sensitivity forcing only.  The default offset is exactly
+        ! zero; cooling is rejected if it would make any sampled liquid-ocean
+        ! profile level colder than the model's existing EOS-80 freezing point.
+        if (abs(ocean_temp_offset) > 1.0d-12) then
+            do iprof = 1, prof%nlevels
+                temp_candidate = prof%temp(iprof) + real(ocean_temp_offset, 4)
+                if (ocean_temp_offset < 0.0d0) then
+                    tf_check = ocean_freezing_point(prof%salt(iprof), prof%z(iprof))
+                    if (temp_candidate < tf_check - 1.0e-5) then
+                        print '(a,f10.5,a,f10.5,a,f10.5,a,f10.5)', &
+                            'STOP: ocean cooling crosses Tf; offset=', ocean_temp_offset, &
+                            ' depth=', prof%z(iprof), ' T_new=', temp_candidate, ' Tf=', tf_check
+                        stop 3
+                    end if
+                end if
+                prof%temp(iprof) = temp_candidate
+            end do
+        end if
+
         if (have_era5) then
-            call get_atmos_forcing(st%latitude, st%longitude, real(time_sec, 4), atmos, ok)
+            if (prescribed .and. track_atmosphere) then
+                call get_atmos_forcing(lat_use, lon_use, real(time_sec, 4), atmos, ok)
+            else
+                call get_atmos_forcing(st%latitude, st%longitude, real(time_sec, 4), atmos, ok)
+            end if
             if (.not. ok) then
                 print *, 'WARN: ERA5 interp failed; constant atmosphere'
                 call constant_atmos(atmos)
@@ -275,7 +327,12 @@ program iceberg_run
         end if
 
         if (prescribed) then
-            call iceberg_step_prescribed(st, real(dt, 4), prof, atmos, lat_use, lon_use, diag)
+            if (traj_has_velocity) then
+                call iceberg_step_prescribed(st, real(dt, 4), prof, atmos, lat_use, lon_use, diag, &
+                                             u_prescribed, v_prescribed)
+            else
+                call iceberg_step_prescribed(st, real(dt, 4), prof, atmos, lat_use, lon_use, diag)
+            end if
         else
             bathy_use = depth
             if (force_in_place) bathy_use = min(depth, max(draft - 1.0d0, 0.0d0))
@@ -446,15 +503,16 @@ contains
         end do
     end subroutine nearest_wet_ocean
 
-    subroutine read_trajectory(path, tt, la, lo, n)
+    subroutine read_trajectory(path, tt, la, lo, uu, vv, n, has_velocity)
         character(len=*), intent(in) :: path
-        real(8), allocatable, intent(out) :: tt(:), la(:), lo(:)
+        real(8), allocatable, intent(out) :: tt(:), la(:), lo(:), uu(:), vv(:)
         integer, intent(out) :: n
+        logical, intent(out) :: has_velocity
         integer :: u, ios, k
         character(len=256) :: line
-        real(8) :: a, b, c
-        real(8) :: tmp(3, 20000)
-        n = 0
+        real(8) :: a, b, c, d, e
+        real(8) :: tmp(5, 20000)
+        n = 0; has_velocity = .false.
         open (newunit=u, file=trim(path), status='old', action='read', iostat=ios)
         if (ios /= 0) then
             print *, 'ERROR: cannot open trajectory ', trim(path)
@@ -466,32 +524,42 @@ contains
             line = adjustl(line)
             if (len_trim(line) == 0) cycle
             if (line(1:1) == '#' .or. line(1:4) == 'time') cycle
-            read (line, *, iostat=ios) a, b, c
-            if (ios /= 0) cycle
+            read (line, *, iostat=ios) a, b, c, d, e
+            if (ios == 0) then
+                has_velocity = .true.
+            else
+                read (line, *, iostat=ios) a, b, c
+                if (ios /= 0) cycle
+                d = 0.0d0; e = 0.0d0
+            end if
             n = n + 1
             if (n > size(tmp, 2)) then
                 print *, 'ERROR: trajectory too long'
                 stop 1
             end if
             tmp(1, n) = a; tmp(2, n) = b; tmp(3, n) = c
+            tmp(4, n) = d; tmp(5, n) = e
         end do
         close (u)
-        allocate (tt(n), la(n), lo(n))
+        allocate (tt(n), la(n), lo(n), uu(n), vv(n))
         do k = 1, n
             tt(k) = tmp(1, k); la(k) = tmp(2, k); lo(k) = tmp(3, k)
+            uu(k) = tmp(4, k); vv(k) = tmp(5, k)
         end do
     end subroutine read_trajectory
 
-    subroutine traj_at(t, lat, lon)
+    subroutine traj_at(t, lat, lon, u, v)
         real(8), intent(in) :: t
-        real(8), intent(out) :: lat, lon
+        real(8), intent(out) :: lat, lon, u, v
         integer :: k
         real(8) :: w
         if (t <= traj_t(1)) then
-            lat = traj_lat(1); lon = traj_lon(1); return
+            lat = traj_lat(1); lon = traj_lon(1)
+            u = traj_u(1); v = traj_v(1); return
         end if
         if (t >= traj_t(ntraj)) then
-            lat = traj_lat(ntraj); lon = traj_lon(ntraj); return
+            lat = traj_lat(ntraj); lon = traj_lon(ntraj)
+            u = traj_u(ntraj); v = traj_v(ntraj); return
         end if
         k = 1
         do while (k < ntraj - 1 .and. traj_t(k + 1) < t)
@@ -500,6 +568,8 @@ contains
         w = (t - traj_t(k))/(traj_t(k + 1) - traj_t(k))
         lat = traj_lat(k) + w*(traj_lat(k + 1) - traj_lat(k))
         lon = traj_lon(k) + w*(traj_lon(k + 1) - traj_lon(k))
+        u = traj_u(k) + w*(traj_u(k + 1) - traj_u(k))
+        v = traj_v(k) + w*(traj_v(k + 1) - traj_v(k))
     end subroutine traj_at
 
     subroutine get_arg(i, val)

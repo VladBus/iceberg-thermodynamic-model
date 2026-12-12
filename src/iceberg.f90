@@ -395,18 +395,22 @@ contains
     ! динамика/дрейф не интегрируются. Термодинамика и геометрия — те же,
     ! что в iceberg_step (базальное/боковое/поверхностное/волновое таяние).
     ! ========================================================================
-    subroutine iceberg_step_prescribed(state, dt, ocean_prof, atmos, lat, lon, diag)
+    subroutine iceberg_step_prescribed(state, dt, ocean_prof, atmos, lat, lon, diag, &
+                                       u_prescribed, v_prescribed)
         type(iceberg_state), intent(inout) :: state
         real, intent(in) :: dt
         type(ocean_profile), intent(in) :: ocean_prof
         type(atmos_forcing), intent(in) :: atmos
         real(8), intent(in) :: lat, lon
         type(iceberg_diagnostics), intent(out) :: diag
+        real(8), intent(in), optional :: u_prescribed, v_prescribed
 
         state%latitude = lat
         state%longitude = lon
         state%u = 0.0d0
         state%v = 0.0d0
+        if (present(u_prescribed)) state%u = u_prescribed
+        if (present(v_prescribed)) state%v = v_prescribed
         diag%grounded = .false.
         diag%bathymetry = 1.0e6
         diag%forcing_valid = .true.

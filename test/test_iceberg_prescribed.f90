@@ -1,6 +1,7 @@
 ! ==============================================================================
-! test_iceberg_prescribed (Stage 12.7a, D-59) — CI-safe synthetic test.
-! Prescribed-position step: no drift, thermodynamics + mass budget active.
+! test_iceberg_prescribed (Stage 12.7a, D-59; Stage 13 velocity replay).
+! Prescribed-position step: no drift, thermodynamics + mass budget active;
+! optional kinematic velocities are available to replay a modeled track.
 ! ==============================================================================
 program test_iceberg_prescribed
     use iceberg_types, only: iceberg_state, iceberg_diagnostics, ocean_profile, &
@@ -53,6 +54,14 @@ program test_iceberg_prescribed
     end if
     if (.not. st%active) then
         print *, ' FAIL: state unexpectedly inactive'; nerr = nerr + 1
+    end if
+
+    call iceberg_init(st, 0.0, 0.0, 100.0, 100.0, 100.0, 74.0, 17.0)
+    st%T_ice = -10.0d0
+    call iceberg_step_prescribed(st, 3600.0, prof, atmos, 74.0d0, 17.0d0, diag, &
+                                 u_prescribed=0.12d0, v_prescribed=-0.08d0)
+    if (abs(st%u - 0.12d0) > 1.0d-12 .or. abs(st%v + 0.08d0) > 1.0d-12) then
+        print *, ' FAIL: prescribed kinematic velocity not retained'; nerr = nerr + 1
     end if
 
     print '(a,f12.3,a,es12.4,a,f12.1)', ' volume=', st%volume, ' dM=', &

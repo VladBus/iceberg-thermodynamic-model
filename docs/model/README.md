@@ -18,20 +18,28 @@ or historical reports. History lives in `docs/wiki/`.
 - **Stage 11 — FROZEN** research artifact (D-51, tag `stage11-final-frozen`;
   see `../wiki/stages/stage11/STAGE11_FREEZE.md`). The prognostic ocean is **not** a
   production-validated ocean (N²/tides/90-day gates unresolved).
-- **Stage 12 — CURRENT, not formally closed**, offline/prescribed reanalysis
-  forcing for a voxel iceberg (D-51). The current documentation set is
-  consolidated through 12.22d: 12.8 is exploratory fallback forcing; 12.9a
-  acquisition is complete; 12.10–12.20 added the voxel/geometry/energy and
-  reference-run audits; 12.21 produced the forcing figures; 12.22 is
-  Enderlin23 validation only. Do not infer quantitative daily-forcing or
-  production validation. Planned ocean warming/cooling sensitivity experiments
-  against the 2020/2024 references have not been run. Active work is 12.9b
-  thesis/publication. See `../references/reanalysis_data_plan.md`,
-  `../validation/INDEX.md`, and `../wiki/stages/stage12/README.md`.
+- **Stage 12 — CLOSED WITH DOCUMENTED LIMITATIONS**; the implemented science
+  path remains the offline/prescribed voxel iceberg (D-51). Its report set runs
+  through 12.22d; 12.8 remains exploratory fallback forcing, 12.22 is
+  Enderlin23 validation only, and neither implies production validation.
+- **Stage 13 — CURRENT**, controlled ocean-temperature sensitivity; the
+  primary 30-day prescribed-track arm is reported as a partial scenario grid
+  (six controls passed, 21 perturbations completed, three cooling scenarios
+  rejected by the profile freezing-point guard). No common full cooling matrix
+  or free-drift response is available. An approved long-horizon tolerance gate
+  (D-86/D-87, superseding D-85) passed all six controls; the track-end lifetime
+  arm is complete and archived in
+  [`Stage 13 track-end report`](../wiki/stages/stage13/stage13_track_end_lifetime_extension.md).
+  Optional free-drift/reduced-cooling follow-ups remain unrun.
+  Thesis/publication synthesis continues
+  across stages. See `../references/reanalysis_data_plan.md`,
+  `../validation/INDEX.md`, the
+  [`Stage 13 primary-arm report`](../wiki/stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md), and
+  `../wiki/stages/stage12/stage12_closeout.md`.
 
 ## Related directories
 
-- Active Stage 12 validation reports: `../validation/INDEX.md`
+- Active Stage 13 validation work: `../validation/INDEX.md`
 - Historical stage reports: `../wiki/INDEX.md`
 - Key decisions: `../DECISIONS.md`
 - Current known issues: `../../KNOWN_ISSUES.md`

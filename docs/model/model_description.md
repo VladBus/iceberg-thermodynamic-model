@@ -15,7 +15,7 @@ production-validated ocean.
 | Stage 11 prognostic ocean/sea-ice | **FROZEN** research artifact (D-51) | Numerical cross-check only; not production-validated |
 | Stage 12 voxel iceberg | **Active science path** | Per-voxel temperature/ice fraction, CN conduction, three-equation interface, geometry-driven drift |
 | Stage 12 reanalysis forcing | **Active, offline/prescribed** | GLORYS12 ocean and ERA5 atmosphere; one-way coupling |
-| Stage 11 + Stage 12 validation | Stage 12 current; documentation through 12.22d | Exploratory/fallback results only where stated; Stage 12 not formally closed |
+| Stage 11 + Stage 12 validation | Stage 12 closed with documented limitations; Stage 13 sensitivity work current | Exploratory/fallback results only where stated; no production validation |
 
 This document is the narrative model description. The authoritative
 mathematical specification is [`model_equation_ledger.md`](model_equation_ledger.md);
@@ -23,18 +23,24 @@ block maturity and switches are in [`model_physics_status.md`](model_physics_sta
 decisions are in [`../DECISIONS.md`](../DECISIONS.md). Stage 12 reports are in
 [`../wiki/stages/stage12/`](../wiki/stages/stage12/).
 
-**Current status.** Stage 12 is the current scientific path but is **not
-formally closed**. The documentation set is consolidated through 12.22d.
-Stage 12.8 is an exploratory Barents matrix using monthly-mean GLORYS and a
-constant atmosphere; its drift and lifetime are lower bounds, not daily-forcing
-validation. Stage 12.9a acquisition is complete; 12.9b thesis/publication work
-is active. Stages 12.10–12.20 added voxel-boundary, geometry, energy,
-calving, reference-run and figure audits; 12.21 produced the forcing figures;
-12.22 compared the existing 190-case Enderlin23 hindcast with observations
-(8^3/12.5 m, prescribed trajectories, seven independence groups). Planned ocean
-warming/cooling sensitivity experiments against the 2020/2024 references have
-not been run. The 1 m / 100^3 grid remains the scientific target; 8^3/12.5 m is
-a test grid. Stage 12 is not an operationally validated forecast system.
+**Current status.** Stage 12 was closed with documented limitations on
+2026-12-10; its report set is consolidated through 12.22d. Stage 12.8 remains
+an exploratory Barents matrix using monthly-mean GLORYS and a constant
+atmosphere; its drift and lifetime are lower bounds, not daily-forcing
+validation. Stage 12.9a acquisition is complete. Stages 12.10–12.20 added
+voxel-boundary, geometry, energy, calving, reference-run, and figure audits;
+12.21 produced the forcing figures; 12.22 compared the existing 190-case
+Enderlin23 hindcast with observations (8³/12.5 m, prescribed trajectories,
+seven independence groups). Stage 13 is the current controlled
+ocean-temperature sensitivity study. Its 30-day and track-end prescribed-track
+arms are complete; the track-end lifetime report covers endpoint-censored
+`t50/t90/t99`, with 9 cooling cells rejected by the profile `Tf` guard. Optional
+free-drift and reduced-cooling follow-ups remain unrun. Its plan and indexes are
+in `../validation/INDEX.md` and `../wiki/stages/stage13/`. Thesis and
+publication work continues across stages.
+The 1 m / 100³ grid remains the
+scientific target; 8³/12.5 m is a test grid. This model is not an operationally
+validated forecast system.
 
 ## 2. Grid and coordinates
 

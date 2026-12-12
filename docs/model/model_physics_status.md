@@ -1,18 +1,28 @@
 # Model Physics Block Status
 
-**Date:** 2026-12-04
+**Date:** 2026-12-10
 **Current repository stage:** **Stage 11 — FROZEN** research artifact (D-51,
-tag `stage11-final-frozen`); **Stage 12 — CURRENT, not formally closed**;
-documentation is consolidated through 12.22d, using offline/prescribed
+tag `stage11-final-frozen`); **Stage 12 — CLOSED WITH DOCUMENTED LIMITATIONS**;
+**Stage 13 — CURRENT**, controlled ocean-temperature sensitivity; the primary
+30-day prescribed-track arm is reported as a partial scenario grid (six zero
+controls passed, 21 perturbations completed, three cooling scenarios rejected
+by the profile freezing-point guard). No complete common cooling matrix or
+free-drift response is claimed. An approved long-horizon control tolerance
+(D-86/D-87, superseding D-85) passed all six controls; the track-end lifetime
+arm is complete. See the
+[primary-arm report](../wiki/stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md),
+[track-end lifetime report](../wiki/stages/stage13/stage13_track_end_lifetime_extension.md),
+and [active follow-up index](../validation/INDEX.md). The Stage 12
+documentation set is consolidated through 12.22d, using offline/prescribed
 reanalysis forcing for the voxel iceberg. Stage 12.20 sets
 `VOXEL_PHI_CONN=0.3` and completes six coastal 100³ 2020/2024 references with
 snapshots; Stage 12.21 provides the forcing/region figure set; Stage 12.22
 performs the Enderlin23 submarine-melt comparison as validation only, with
 8³/12.5 m, prescribed trajectories and seven independence groups. No physics,
 constants or numerical schemes changed in 12.22. 12.9a daily-forcing acquisition
-is complete (24/24 months). Planned ocean warming/cooling sensitivity
-experiments against the 2020/2024 references have not been run. Active work is
-publication, the master's thesis (12.9b), and that planned follow-up.
+is complete (24/24 months). The temperature-sensitivity work was transferred
+to Stage 13 by the Stage 12 closeout. Thesis and publication work continues
+across stages and is not a stage-closure gate.
 The Stage 11 prognostic ocean is **not production-validated**; its N², tide, and
 long-run limitations remain as recorded in
 `../wiki/stages/stage11/STAGE11_FREEZE.md` and `../../KNOWN_ISSUES.md`.

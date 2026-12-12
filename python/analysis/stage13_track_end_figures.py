@@ -57,6 +57,28 @@ def valid_offsets(case: str, data: dict) -> list[float]:
     return [offset for offset in OFFSETS if (case, offset) in data["runs"]]
 
 
+def daily_mean(time_days: np.ndarray, values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Average hourly output within each calendar day for a readable curve."""
+    days = np.floor(np.asarray(time_days, dtype=np.float64) + 1.0e-9).astype(int)
+    unique_days = np.unique(days)
+    means = np.asarray(
+        [np.mean(np.asarray(values)[days == day]) for day in unique_days],
+        dtype=np.float64,
+    )
+    return unique_days.astype(np.float64), means
+
+
+def rolling_mean(values: np.ndarray, window: int) -> np.ndarray:
+    """Centered running mean with edge padding for display smoothing."""
+    values = np.asarray(values, dtype=np.float64)
+    if window <= 1 or values.size < window:
+        return values
+    half = window // 2
+    padded = np.pad(values, (half, half), mode="edge")
+    kernel = np.ones(window, dtype=np.float64) / window
+    return np.convolve(padded, kernel, mode="valid")
+
+
 def profile_from_snapshot(entry: dict, index: int) -> tuple[float, np.ndarray, np.ndarray]:
     path = ROOT / entry["files"]["_voxel.nc"]["path"]
     with Dataset(path, mode="r") as dataset:
@@ -64,14 +86,15 @@ def profile_from_snapshot(entry: dict, index: int) -> tuple[float, np.ndarray, n
         phi = np.asarray(dataset.variables["phi"][index], dtype=np.float64)
         temperature = np.asarray(dataset.variables["T"][index], dtype=np.float64)
         z = np.asarray(dataset.variables["z"][:], dtype=np.float64)
-    solid = phi > 0.01
+    core = phi > 0.1
+    visible = phi > 0.01
     t_profile = np.full(phi.shape[0], np.nan)
     phi_profile = np.full(phi.shape[0], np.nan)
     for level in range(phi.shape[0]):
-        mask = solid[level]
-        if np.any(mask):
-            t_profile[level] = temperature[level][mask].mean()
-            phi_profile[level] = phi[level][mask].mean()
+        if np.any(core[level]):
+            t_profile[level] = temperature[level][core[level]].mean()
+        if np.any(visible[level]):
+            phi_profile[level] = phi[level][visible[level]].mean()
     return day, t_profile, phi_profile, z
 
 
@@ -84,17 +107,20 @@ def plot_case_time_series(case: str, data: dict, figure_dir: Path) -> Path:
         run = data["runs"][(case, offset)]
         color = OFFSET_COLORS[offset]
         label = OFFSET_LABELS[offset]
+        mass_days, mass_daily = daily_mean(run["time_days"], run["mass"])
+        draft_days, draft_daily = daily_mean(run["time_days"], run["draft"])
         axes[0, 0].plot(
-            run["time_days"], 100.0 * (1.0 - run["mass"] / mass0),
-            color=color, linewidth=1.4, label=label,
+            mass_days, rolling_mean(100.0 * (1.0 - mass_daily / mass0), 3),
+            color=color, linewidth=1.5, label=label,
         )
         axes[0, 1].plot(
-            run["time_days"], run["draft"], color=color, linewidth=1.4,
+            draft_days, rolling_mean(draft_daily, 5), color=color, linewidth=1.5,
             label=label,
         )
     component_specs = (
         ("basal", "voxel_mass_loss_basal", "#2166ac", "-"),
         ("lateral", "voxel_mass_loss_lateral", "#d95f02", "--"),
+        ("surface", "voxel_mass_loss_surface", "#7570b3", "-."),
         ("flush", "voxel_mass_loss_flush", "#1b9e77", ":"),
     )
     for offset, linestyle in ((0.0, "-"), (0.10, "--")):
@@ -103,29 +129,32 @@ def plot_case_time_series(case: str, data: dict, figure_dir: Path) -> Path:
         run = data["runs"][(case, offset)]
         for label, field, color, base_style in component_specs:
             # The voxel loss arrays in run.nc are already cumulative.
+            days, daily = daily_mean(run["time_days"], run[field])
             axes[1, 0].plot(
-                run["time_days"], 100.0 * run[field] / mass0,
+                days, rolling_mean(100.0 * daily / mass0, 3),
                 color=color, linestyle=linestyle if offset != 0.0 else base_style,
-                linewidth=1.2, label=f"{label} {OFFSET_LABELS[offset]}",
+                linewidth=1.3, label=f"{label} {OFFSET_LABELS[offset]}",
             )
     t_axis = axes[1, 1]
+    t_days, t_daily = daily_mean(control["time_days"], control["ocean_T_draft"])
+    s_days, s_daily = daily_mean(control["time_days"], 1000.0 * control["ocean_S_draft"])
     t_axis.plot(
-        control["time_days"], control["ocean_T_draft"],
-        color="#c00000", linewidth=1.4, label="water T",
+        t_days, rolling_mean(t_daily, 3),
+        color="#c00000", linewidth=1.5, label="water T (3-day mean)",
     )
-    t_axis.set_ylabel("T at draft, °C", color="#c00000")
+    t_axis.set_ylabel("T at draft, °C (3-day mean)", color="#c00000")
     t_axis.tick_params(axis="y", colors="#c00000")
     s_axis = t_axis.twinx()
     s_axis.plot(
-        control["time_days"], 1000.0 * control["ocean_S_draft"],
-        color="#1f4e79", linewidth=1.4, label="water S",
+        s_days, rolling_mean(s_daily, 3),
+        color="#1f4e79", linewidth=1.5, label="water S (3-day mean)",
     )
-    s_axis.set_ylabel("S at draft, ‰", color="#1f4e79")
+    s_axis.set_ylabel("S at draft, ‰ (3-day mean)", color="#1f4e79")
     s_axis.tick_params(axis="y", colors="#1f4e79")
 
-    axes[0, 0].set_ylabel("mass loss, % of initial")
-    axes[0, 1].set_ylabel("draft, m")
-    axes[1, 0].set_ylabel("cumulative loss, % of initial")
+    axes[0, 0].set_ylabel("mass loss, % of initial (3-day mean)")
+    axes[0, 1].set_ylabel("draft, m (5-day mean)")
+    axes[1, 0].set_ylabel("cumulative loss, % of initial (3-day mean)")
     for axis in axes.ravel():
         axis.grid(alpha=0.22)
         axis.set_xlabel("days along prescribed track")
@@ -154,7 +183,8 @@ def plot_case_profiles(case: str, data: dict, figure_dir: Path) -> Path:
                               label=f"{OFFSET_LABELS[offset]} ({day:.1f} d)")
             axes[row, 1].plot(phi_profile, depth, color=color, linewidth=1.5,
                               label=f"{OFFSET_LABELS[offset]} ({day:.1f} d)")
-        axes[row, 0].set_title(f"snapshot {row + 1}", fontsize=9)
+        snapshot_label = ("initial state", "midpoint", "endpoint")[row]
+        axes[row, 0].set_title(f"saved snapshot {row + 1} — {snapshot_label}", fontsize=9)
         axes[row, 0].set_xlabel("T, °C")
         axes[row, 1].set_xlabel("φ, fraction")
         axes[row, 0].set_ylabel("depth, m")
@@ -193,6 +223,8 @@ def plot_final_state_3d(case: str, data: dict, figure_dir: Path) -> Path:
     fig = plt.figure(figsize=(15, 8.5))
     for col, offset in enumerate(offsets):
         entry = data["entries"][(case, offset)]
+        run = data["runs"][(case, offset)]
+        remaining_percent = 100.0 * run["mass"][-1] / run["mass"][0]
         day, phi_raw, temperature_raw, _ = read_voxel_snapshot(
             ROOT / entry["files"]["_voxel.nc"]["path"], -1
         )
@@ -205,7 +237,10 @@ def plot_final_state_3d(case: str, data: dict, figure_dir: Path) -> Path:
         axis_phi = fig.add_subplot(2, 3, col + 1, projection="3d")
         axis_phi.voxels(solid, facecolors=cm.Blues(0.25 + 0.75 * phi_xyz), edgecolor="none")
         set_3d_axes(axis_phi, *solid.shape)
-        axis_phi.set_title(f"{OFFSET_LABELS[offset]} · day {day:.1f}", fontsize=9)
+        axis_phi.set_title(
+            f"{OFFSET_LABELS[offset]} · day {day:.1f} · {remaining_percent:.3g}% m₀",
+            fontsize=9,
+        )
         axis_temp = fig.add_subplot(2, 3, col + 4, projection="3d")
         axis_temp.voxels(
             surface,
@@ -234,9 +269,10 @@ def make_case_gif(case: str, data: dict, figure_dir: Path, variable: str) -> Pat
             fig = plt.figure(figsize=(13, 5.2))
             for col, offset in enumerate(offsets):
                 entry = data["entries"][(case, offset)]
-                day, phi_raw, temperature_raw, _ = read_voxel_snapshot(
+                day, phi_raw, temperature_raw, mass = read_voxel_snapshot(
                     ROOT / entry["files"]["_voxel.nc"]["path"], snapshot_index
                 )
+                remaining_percent = 100.0 * mass / data["runs"][(case, offset)]["mass"][0]
                 phi = block_average(phi_raw, target=18)
                 temperature = block_average(phi_raw * temperature_raw, target=18) / np.maximum(phi, 1.0e-6)
                 phi_xyz = phi.transpose(2, 1, 0)
@@ -253,8 +289,14 @@ def make_case_gif(case: str, data: dict, figure_dir: Path, variable: str) -> Pat
                         edgecolor="none",
                     )
                 set_3d_axes(axis, *solid.shape)
-                axis.set_title(f"{OFFSET_LABELS[offset]} · day {day:.1f}", fontsize=9)
-            fig.suptitle(f"{case.replace('_', ' ')}: {variable} evolution", fontsize=12)
+                axis.set_title(
+                    f"{OFFSET_LABELS[offset]} · day {day:.1f} · {remaining_percent:.3g}% m₀",
+                    fontsize=8,
+                )
+            fig.suptitle(
+                f"{case.replace('_', ' ')}: {variable} evolution (3 snapshots)",
+                fontsize=12,
+            )
             fig.subplots_adjust(left=0.03, right=0.91, top=0.88, bottom=0.04, wspace=0.02)
             cax = fig.add_axes([0.93, 0.20, 0.012, 0.58])
             if variable == "phi":
@@ -270,7 +312,7 @@ def make_case_gif(case: str, data: dict, figure_dir: Path, variable: str) -> Pat
             out,
             save_all=True,
             append_images=frames[1:],
-            duration=[800, 800, 1400],
+            duration=[2400, 2400, 4800],
             loop=0,
             optimize=True,
         )
@@ -311,8 +353,12 @@ def plot_heatmaps(data: dict, figure_dir: Path) -> tuple[Path, Path, Path]:
     image = axis.imshow(masked_t, cmap=cmap_t, aspect="auto")
     for i in range(len(cases)):
         for j in range(len(offsets)):
+            valid = np.isfinite(t50[i, j])
+            color = "#333333"
+            if valid:
+                color = "white" if t50[i, j] < 90 else "black"
             axis.text(j, i, annotations[i][j], ha="center", va="center", fontsize=8,
-                      color="white" if np.isfinite(t50[i, j]) and t50[i, j] < 180 else "black")
+                      color=color)
     axis.set_xticks(range(len(offsets)), [OFFSET_LABELS[o] for o in offsets])
     axis.set_yticks(range(len(cases)), [c.replace("_", " ") for c in cases])
     axis.set_xlabel("uniform ocean-temperature offset")
@@ -332,7 +378,10 @@ def plot_heatmaps(data: dict, figure_dir: Path) -> tuple[Path, Path, Path]:
             text = "" if not np.isfinite(delta[i, j]) else f"{delta[i, j]:+.1f}"
             if not text and annotations[i][j] in ("invalid", "—"):
                 text = annotations[i][j]
-            axis.text(j, i, text, ha="center", va="center", fontsize=8)
+            color = "black"
+            if np.isfinite(delta[i, j]) and abs(delta[i, j]) > 0.55 * limit:
+                color = "white"
+            axis.text(j, i, text, ha="center", va="center", fontsize=8, color=color)
     axis.set_xticks(range(len(offsets)), [OFFSET_LABELS[o] for o in offsets])
     axis.set_yticks(range(len(cases)), [c.replace("_", " ") for c in cases])
     axis.set_xlabel("uniform ocean-temperature offset")
@@ -351,8 +400,11 @@ def plot_heatmaps(data: dict, figure_dir: Path) -> tuple[Path, Path, Path]:
             text = "" if not np.isfinite(loss[i, j]) else f"{loss[i, j]:.1f}"
             if not text and annotations[i][j] in ("invalid", "—"):
                 text = annotations[i][j]
-            axis.text(j, i, text, ha="center", va="center", fontsize=8,
-                      color="white" if not np.isfinite(loss[i, j]) or loss[i, j] < 70 else "black")
+            valid = np.isfinite(loss[i, j])
+            color = "#333333"
+            if valid:
+                color = "white" if loss[i, j] < 70 else "black"
+            axis.text(j, i, text, ha="center", va="center", fontsize=8, color=color)
     axis.set_xticks(range(len(offsets)), [OFFSET_LABELS[o] for o in offsets])
     axis.set_yticks(range(len(cases)), [c.replace("_", " ") for c in cases])
     axis.set_xlabel("uniform ocean-temperature offset")

@@ -7,6 +7,15 @@ Decisions —
 `docs/DECISIONS.md`, physics status — `docs/model/model_physics_status.md`.
 Full commit list — `git log`.
 
+## Stage 13 figure QA and unit correction (2026-12-12)
+
+- Corrected the 30-day paired mass-difference units from `Mt` to `10³ t`; the
+  underlying values are unchanged. Fixed the FJL_A 2020 initial-mass unit in the
+  lifetime report (about 910 thousand t, not 910 Mt).
+- Smoothed display-only time series and overview curves, annotated GIF frames
+  with remaining mass, lengthened the three-frame holds, and fixed heatmap text
+  contrast. No run outputs, physics, or MCOI materials changed.
+
 ## Stage 12 closeout and Stage 13 launch (2026-12-10)
 
 - Formally closed Stage 12 with documented limitations through 12.22d and

@@ -406,6 +406,28 @@ def invalid_note(manifest: dict, curated: dict) -> str:
     )
 
 
+def daily_mean(time_days: np.ndarray, values: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Average hourly output within each calendar day for a readable curve."""
+    days = np.floor(np.asarray(time_days, dtype=np.float64) + 1.0e-9).astype(int)
+    unique_days = np.unique(days)
+    means = np.asarray(
+        [np.mean(np.asarray(values)[days == day]) for day in unique_days],
+        dtype=np.float64,
+    )
+    return unique_days.astype(np.float64), means
+
+
+def rolling_mean(values: np.ndarray, window: int) -> np.ndarray:
+    """Centered running mean with edge padding for display smoothing."""
+    values = np.asarray(values, dtype=np.float64)
+    if window <= 1 or values.size < window:
+        return values
+    half = window // 2
+    padded = np.pad(values, (half, half), mode="edge")
+    kernel = np.ones(window, dtype=np.float64) / window
+    return np.convolve(padded, kernel, mode="valid")
+
+
 def plot_mass_curves(manifest: dict, data: dict, figure_dir: Path, note: str) -> None:
     fig, axes = plt.subplots(2, 3, figsize=(14.0, 8.0), sharey=True)
     legend_handles = {}
@@ -416,9 +438,10 @@ def plot_mass_curves(manifest: dict, data: dict, figure_dir: Path, note: str) ->
             run = data["runs"].get((case, offset))
             if run is None:
                 continue
+            days, daily_mass = daily_mean(run["time_days"], run["mass"])
             (line,) = ax.plot(
-                run["time_days"],
-                100.0 * run["mass"] / run["mass"][0],
+                days,
+                rolling_mean(100.0 * daily_mass / run["mass"][0], 3),
                 color=OFFSET_COLORS[offset],
                 linewidth=1.5 if offset == 0.0 else 1.1,
                 label="_nolegend_",
@@ -469,6 +492,7 @@ def plot_threshold_times(manifest: dict, data: dict, figure_dir: Path, note: str
     }
     offset_handles = {}
     censor_handle = None
+    track_end_handle = None
 
     for threshold_index, (threshold_name, remaining_fraction) in enumerate(THRESHOLDS):
         ax = axes[threshold_index]
@@ -478,11 +502,19 @@ def plot_threshold_times(manifest: dict, data: dict, figure_dir: Path, note: str
             ax.plot(
                 [center - 0.34, center + 0.34],
                 [track_end, track_end],
-                color="0.55",
-                linewidth=0.7,
-                linestyle=":",
+                color="0.35",
+                linewidth=0.9,
+                linestyle="--",
                 label="_nolegend_",
             )
+            if track_end_handle is None:
+                (track_end_handle,) = ax.plot(
+                    [], [],
+                    color="0.35",
+                    linewidth=0.9,
+                    linestyle="--",
+                    label="actual track end",
+                )
             for offset in OFFSETS:
                 run = data["runs"].get((case, offset))
                 if run is None:
@@ -513,7 +545,7 @@ def plot_threshold_times(manifest: dict, data: dict, figure_dir: Path, note: str
                         markeredgecolor="0.25",
                         color="0.25",
                         linestyle="none",
-                        label="not reached by stop",
+                        label="not reached (at stop)",
                     )
 
         ax.set_title(f"{threshold_name}: {100.0 * (1.0 - remaining_fraction):.0f}% mass lost")
@@ -533,14 +565,20 @@ def plot_threshold_times(manifest: dict, data: dict, figure_dir: Path, note: str
     labels = [OFFSET_LABELS[offset] for offset in OFFSETS if offset in offset_handles]
     if censor_handle is not None:
         handles.append(censor_handle)
-        labels.append("not reached by stop")
-    fig.legend(handles, labels, loc="lower center", ncol=6, frameon=False, fontsize=8)
+        labels.append("not reached (at stop)")
+    if track_end_handle is not None:
+        handles.append(track_end_handle)
+        labels.append("actual track end")
+    fig.legend(
+        handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.075),
+        ncol=7, frameon=False, fontsize=8,
+    )
     fig.text(
-        0.5, 0.025,
-        f"{note}  Filled circles = threshold reached; open triangles = not reached by actual stop.",
+        0.5, 0.018,
+        f"{note}  Circles = threshold reached; triangles = not reached and plotted at the stop.",
         ha="center", fontsize=7.5,
     )
-    fig.subplots_adjust(left=0.07, right=0.99, top=0.88, bottom=0.28, wspace=0.16)
+    fig.subplots_adjust(left=0.07, right=0.99, top=0.88, bottom=0.27, wspace=0.16)
     fig.savefig(figure_dir / "lifetime_thresholds_track_end.png", dpi=180, bbox_inches="tight")
     plt.close(fig)
 

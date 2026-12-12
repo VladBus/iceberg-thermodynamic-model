@@ -63,8 +63,8 @@ reference endpoint is `grounded=1`, and checks the terminal grounding step
 separately with a `1×10⁻³` relative limit.
 
 All six controls pass. The largest interior mass differences were 0.03125 kg
-(FJL_A 2020) and 64 kg (NZ_A 2020, two float32 spacings at 418 Mt); the other
-four controls were exact in mass. NZ_B 2020 and NZ_A 2024 used the terminal
+(FJL_A 2020) and 64 kg (NZ_A 2020, two float32 spacings at 418 thousand t); the
+other four controls were exact in mass. NZ_B 2020 and NZ_A 2024 used the terminal
 grounding exception; their terminal mass differences were 0.041% and 0.052%.
 The control `t50` values are identical to the Stage 12.20 mass series under the
 same hourly interpolation:
@@ -104,9 +104,12 @@ Only NZ_A 2020 accepted both cooling levels; NZ_B 2024 accepted only `−0.05 °
 FJL_A 2020 `+0.05` and `+0.10 °C` have manifest status `SHORT_RUN` because the
 prescribed routine deactivates the body without printing the free-drift
 `melted away` message. Their final mass fractions are `9.58×10⁻⁶` and
-`1.26×10⁻⁵` of initial mass (8.7 and 11.5 t from about 910 Mt). They are treated
-as `MELTED_OUT_CURATED` in the analysis, not as technical failures. No other
-valid run required curation.
+`1.26×10⁻⁵` of initial mass (8.7 and 11.5 t from about 910 thousand t). The
+control also ends at `1.20×10⁻⁵` (10.9 t) at its 323.79 d endpoint, so all three
+FJL_A 2020 runs are effectively melted out; only the two warming runs required
+curation because the runner marked them `SHORT_RUN`. They are treated as
+`MELTED_OUT_CURATED` in the analysis, not as technical failures. No other valid
+run required curation.
 
 ## Lifetime results
 
@@ -149,10 +152,12 @@ does not reach `t50` before its endpoint. These are paired case results, not six
 independent regional replicates.
 
 At the same endpoint, warming retained less mass: `+0.05 °C` gives −19.52 to
-−0.07 Mt and `+0.10 °C` gives −41.14 to −0.25 Mt relative to control. Cooling
-retained +6.51 to +13.03 Mt where valid. The FJL_A 2020 mass differences are
-small because both control and warming are already near zero; its lifetime
-shortening is expressed by `t50/t90/t99`, not by an endpoint mass difference.
+−0.065 thousand t and `+0.10 °C` gives −41.14 to −0.25 thousand t relative to
+control. Cooling retained +6.51 to +13.03 thousand t where valid (1 thousand t =
+10³ t = 10⁶ kg; the evidence CSV stores kg). The FJL_A 2020 endpoint
+differences are only −65 t (`+0.05 °C`) and −245 t (`+0.10 °C`) because control
+and warming are all near zero; its lifetime shortening is expressed by
+`t50/t90/t99`, not by an endpoint mass difference.
 
 The largest sensitivity is FJL_A 2020 at `+0.10 °C` (`t50` −19.3 d, `t99`
 −11.9 d), followed by NZ_B 2020 `+0.10 °C` (`t50` −10.7 d). NZ_A 2024 `+0.10 °C`
@@ -188,11 +193,24 @@ available valid warm/cool levels differ by case).
 | NZ_A 2024 | [PNG](figures/track_end/time_series_NZ_A_2024_track_end.png) | [PNG](figures/track_end/profiles_NZ_A_2024_track_end.png) | [PNG](figures/track_end/final_state_3d_NZ_A_2024_track_end.png) | [GIF](figures/track_end/evolution_NZ_A_2024_phi_track_end.gif) | [GIF](figures/track_end/evolution_NZ_A_2024_temperature_track_end.gif) |
 | NZ_B 2024 | [PNG](figures/track_end/time_series_NZ_B_2024_track_end.png) | [PNG](figures/track_end/profiles_NZ_B_2024_track_end.png) | [PNG](figures/track_end/final_state_3d_NZ_B_2024_track_end.png) | [GIF](figures/track_end/evolution_NZ_B_2024_phi_track_end.gif) | [GIF](figures/track_end/evolution_NZ_B_2024_temperature_track_end.gif) |
 
-The GIFs contain three frames (start, midpoint, endpoint) because the long runs
-saved three voxel snapshots, not the 10-day snapshot series used in Stage 12.20.
-The 3-D panels are illustrative geometry/thermal comparisons, not maps of
-observed drift. Track maps are omitted because the prescribed trajectories are
-identical and their zero differences are recorded in QA.
+The overview mass curves and per-case time-series panels use daily means and
+3-day/5-day running means to suppress hourly voxel-geometry quantization; the
+raw hourly series remain in the run outputs. Step changes that survive this
+display smoothing are prescribed-forcing/trajectory sampling features, not
+integration noise. In the threshold figure, dashed horizontal bars mark each
+case's actual track end, and triangles are plotted at that stop rather than at
+an inferred crossing. The GIFs contain three frames (start, midpoint, endpoint)
+because the long runs saved three voxel snapshots, not the 10-day snapshot
+series used in Stage 12.20; each frame is annotated with the remaining mass
+fraction. The frames hold 2.4/2.4/4.8 s; a denser animation would require
+rerunning selected cases with `--voxel-snapshot-days`. The 3-D temperature panels
+show the exposed ice surface (mostly pinned near the freezing point); the
+interior signal is in the T(z) profiles. The exposed surface can be locally
+colder in a warmed run where faster erosion removes the surface layer and
+reveals colder interior; that is not evidence of weaker interior warming. The
+3-D panels are illustrative geometry/thermal comparisons, not maps of observed
+drift. Track maps are omitted because the prescribed trajectories are identical
+and their zero differences are recorded in QA.
 
 ## Energy and mass diagnostics
 
@@ -239,8 +257,10 @@ primary 30-day and track-end arms are complete.
 
 ## GIT
 
-No commit or push was made. Raw NetCDF/CSV/voxel outputs and the run manifest
-remain under the gitignored `data/validation/stage13/`.
+The report and its evidence/figures were archived in commit `b49be2e`; a
+follow-up commit added display smoothing, frame mass annotations, and unit
+corrections. Raw NetCDF/CSV/voxel outputs and the run manifest remain under the
+gitignored `data/validation/stage13/`.
 
 ## NEXT
 

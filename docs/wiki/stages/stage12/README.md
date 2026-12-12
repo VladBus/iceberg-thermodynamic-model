@@ -1,10 +1,14 @@
 # Stage 12 — Voxel Iceberg on Reanalysis Forcing
 
-Stage 12 is the current scientific stage. This directory stores completed
-stage reports and their evidence; it is not the working directory for unfinished
-tasks. Stage 12.9a acquisition, Stage 12.10 voxel thermodynamics, the Stage 12.11/12.12/12.13 audits, the Stage 12.14 100^3 audit, the Stage 12.15 current-code Enderlin/drift-map rerun, the Stage 12.16 drift/ensemble/layer-drag/energy audit, the Stage 12.17 drag correction/final-run audit, the Stage 12.18 50 m grounded-in-place final-run audit, and the Stage 12.19 calved-geometry/energy/reference-run audit are complete;
-the acquisition manifests remain in `docs/validation/` as canonical provenance.
-Stage 12.21 forcing/region figures and Stage 12.22 Enderlin23 Taylor/bias validation are complete. Stage 12.22d (2026-11-20) consolidates the current Stage 12 documentation set; Stage 12 remains current and is not formally closed. Planned ocean warming/cooling sensitivity experiments against the 2020/2024 references are not yet run; active work is publication and the master's thesis (12.9b).
+Stage 12 was **closed with documented limitations on 2026-12-10**. This
+directory stores its completed reports, curated evidence, and
+[closeout/handoff record](stage12_closeout.md); unfinished Stage 13 work lives
+in `docs/validation/`. The report set runs through 12.22d. The acquisition
+manifests remain in `docs/validation/` as canonical Stage 12 provenance.
+Controlled ocean-temperature sensitivity against the six 2020/2024 references
+was not run in Stage 12 and is transferred to
+[Stage 13](../../../validation/stage13_ocean_temperature_sensitivity_plan.md).
+Thesis and publication work continues across stages.
 
 > **Path note:** older planning notes in this directory preserve their original
 > wording and paths. Use this README and `docs/validation/INDEX.md` for current
@@ -40,10 +44,12 @@ Stage 12.21 forcing/region figures and Stage 12.22 Enderlin23 Taylor/bias valida
 | 12.20 | [`stage12.20_phi_conn_and_start_selection.md`](stage12.20_phi_conn_and_start_selection.md) | `phi_conn=0.3`, 50³ controls, Svalbard negative start result, six coastal 100³ 2020/2024 references with snapshots and full figure set |
 | 12.21 | [`stage12.21_forcing_figures.md`](stage12.21_forcing_figures.md) | English forcing/region figures from existing ERA5/GLORYS12; publication-layout audit complete; no model runs |
 | 12.22 | [`stage12.22_enderlin_taylor_bias.md`](stage12.22_enderlin_taylor_bias.md) | Enderlin23 independent-case Taylor/bias validation; 190 cases, 7 groups; median ratio 0.5437 after the 12.22a density correction; no calibration or model runs |
+| Closeout | [`stage12_closeout.md`](stage12_closeout.md) | Formal Stage 12 scope closure with documented limitations and Stage 13 handoff |
 
 The 12.8 drift and lifetime results are lower bounds from monthly GLORYS and
-constant-atmosphere fallbacks; they are not daily-forcing validation. No stage
-report currently claims quantitative daily-forcing performance.
+constant-atmosphere fallbacks; they are not daily-forcing validation. Stage
+12.20 contains daily-forcing model reference trajectories, but they are not
+validated predictions or a quantitative daily-forcing skill assessment.
 
 ## Evidence and figures
 
@@ -68,7 +74,16 @@ report currently claims quantitative daily-forcing performance.
 - `STAGE12_PREPARATION.md` and `transition_analysis.md` — archived planning
   records, not active work plans.
 
-## Current status
+## Stage 12 status and handoff
+
+**CLOSED WITH DOCUMENTED LIMITATIONS (2026-12-10).** Stage 12.22d closed the
+documentation consolidation; this closeout record now closes the stage scope.
+It does not claim production validation or close the open scientific issues
+listed in `KNOWN_ISSUES.md`.
+
+The controlled ocean-temperature sensitivity experiment remains unrun and is
+now Stage 13 work. See the [active plan](../../../validation/stage13_ocean_temperature_sensitivity_plan.md)
+and [`docs/validation/INDEX.md`](../../../validation/INDEX.md).
 
 **12.20 status (CLOSED 2026-11-17, with limitations):** `VOXEL_PHI_CONN=0.3` is the
 default. Six coastal 100³ 2020/2024 references with 10-day snapshots were produced:
@@ -82,12 +97,12 @@ substituted. The FJL2 2024 horizontal overhang is accepted as a known
 limitation (D-82); t50/t90 are primary metrics. See
 [`stage12.20_phi_conn_and_start_selection.md`](stage12.20_phi_conn_and_start_selection.md).
 
-Stage 12.9 separates into two workstreams:
+Stage 12.9 acquisition provenance:
 
 | Workstream | Status |
 | --- | --- |
 | 12.9a Daily-forcing acquisition | **COMPLETE (2026-11-07)**; 24/24 months for ERA5, GLORYS12, and WAM. No further downloads are needed. |
-| 12.9b Thesis writing | **GO with fallback labeling**; Stage 12.8 results are exploratory, not daily-forcing validation. |
+| Thesis/publication synthesis | Continues across stages; not a Stage 12 closeout gate. Stage 12.8 results remain exploratory, not daily-forcing validation. |
 
 **12.11 audit status:** the 2020 annual run is a 365-day run with 3,154
 land/no-data forcing fallback warnings; the 2024 run melts out at 268.8 days.

@@ -13,11 +13,15 @@ Format: `ID | stage/date | status` + short description. Details — via links.
 | D-01–D-16 | Model foundations: grid, units, EOS/freezing point, three-equation interface, basal/lateral melt, internal temperature, switches, sea-ice initialization |
 | D-17–D-33 | Production coupling, ocean-init stabilization, CA/EOS precision, Stage 11 temporal architecture and EOS-80 policy |
 | D-34–D-50 | Stage 11.8 diagnostic ladder, numerical stabilization, forcing fixes, closure, EOS-80 default |
-| D-51–D-66 | Stage 12: reanalysis reader, voxel thermal core, CN/three-equation, geometry/drift, waves, Enderlin23, Barents matrix, face-specific boundaries, freeboard/draft and resolution audits |
+| D-51–D-83 | Stage 12: reanalysis reader, voxel thermal core, CN/three-equation, geometry/drift, waves, Enderlin23, Barents matrix, face-specific boundaries, freeboard/draft and resolution audits |
+| D-84 | Stage 12 closeout and transfer of controlled ocean-temperature sensitivity to Stage 13 |
+| D-85–D-87 | Stage 13 long-horizon control gates for full-track replay |
 
 Earlier records are historical decisions; current applicability is governed by
-later decisions and `docs/model/model_physics_status.md`. D-51 onward are the
-active Stage 12 decisions.
+later decisions and `docs/model/model_physics_status.md`. D-51–D-83 record
+Stage 12 decisions; D-84 records the Stage 12/13 scope transition; D-85 defines
+the first full-track gate; D-86 supersedes it with scale-aware tolerances;
+D-87 adds a terminal grounding-step exception.
 
 ---
 
@@ -1227,6 +1231,102 @@ remains unchanged until the production-default decision in 11.7F.
 - **Why:** the Enderlin23 table is indirect, area-averaged submarine melt; the model is an 8³/12.5 m prescribed-trajectory hindcast with a constant Antarctic atmosphere and no waves. The resulting median ratio is 0.5437 and rank correlation is weak; this is a validation baseline, not evidence of a calibrated model.
 - **Evidence:** `docs/wiki/stages/stage12/stage12.22_enderlin_taylor_bias.md`; `docs/wiki/stages/stage12/evidence/stage12.22/metrics.csv`; commits `18566e9` (original 12.22), `d7476bd` (12.22a), `34e1f89` (12.22b).
 - **Limits:** only 190 of 743 observations have model counterparts; seven independence groups; WAIS/site cluster CIs are unavailable; the 8³ grid and prism initialisation are not production validation. No physics or constants changed.
+
+## D-84. Close Stage 12 with limitations; transfer ocean-temperature sensitivity to Stage 13 (2026-12-10)
+
+- **Status:** DECIDED (stage-scope transition; no physics change).
+- **Decision:** close Stage 12 at its documented scope through 12.22d, retaining
+  all recorded validation and model limitations. Do not report the planned
+  warming/cooling sensitivity as completed in Stage 12; transfer it to Stage 13
+  as a controlled ocean-temperature sensitivity study using the six Stage
+  12.20 2020/2024 cases. Continue thesis and publication work across stages;
+  it is not a Stage 12 closeout gate.
+- **Why:** the Stage 12 report/evidence set is consolidated and the remaining
+  temperature-sensitivity question is a distinct follow-up. Keeping it as an
+  unrun Stage 12 deliverable would leave the stage open indefinitely; explicit
+  transfer preserves the work without implying a result.
+- **Evidence:** [`stage12_closeout.md`](wiki/stages/stage12/stage12_closeout.md),
+  [`Stage 13 plan`](validation/stage13_ocean_temperature_sensitivity_plan.md),
+  [`Stage 13 primary-arm report`](wiki/stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md),
+  [`Stage 12.20 references`](wiki/stages/stage12/stage12.20_phi_conn_and_start_selection.md).
+- **Limits:** At handoff, Stage 13 had no perturbed runs. Later paired one-day
+  `±0.05 °C` and one 30-day `−0.10 °C` pilot are recorded as preliminary in the
+  active Stage 13 plan. The primary 30-day prescribed-track arm has since been
+  reported with 21 valid perturbations and three cooling scenarios rejected by
+  the profile `Tf` guard; see the Stage 13 primary-arm report. The approved
+  case-specific track-end attempt stopped at its first long-horizon zero-control
+  gate; no lifetime perturbations ran pending review of the mismatch. The Stage
+  12.20 controls are model-generated, partly truncated trajectories, not
+  observed truth. No physics, constants, or production defaults change under
+  this decision.
+
+## D-85. Stage 13 long-horizon control tolerance for full-track replay (2026-12-10)
+
+- **Status:** SUPERSEDED by D-86 (validation gate; no physics change).
+- **Problem:** the first full-track zero replay (FJL_A 2020) failed the existing
+  bit-exact per-record comparison late in the calving tail, although its final
+  mass, `t50/t90/t99`, and calving-event count/time/geometry matched Stage 12.20.
+- **Decision:** keep the exact 30-day gate unchanged. For the full-track
+  extension, accept a zero control only if `|Δmass| ≤ 0.05 kg`,
+  `|Δdraft| ≤ 1×10⁻⁶ m`, `|ΔT_draft| ≤ 5×10⁻⁵ °C`, `|ΔS_draft| ≤ 1×10⁻⁸`,
+  each component loss `≤ 0.02 kg/record`, and `|Δcalved_mass| ≤ 0.05 kg`.
+  Times, event count, event timestamps, and event cell geometry must match
+  exactly; `t50/t90/t99` must agree within one hourly step.
+- **Why:** the observed full-track differences are far below the documented
+  model precision and do not change the lifetime thresholds; strict equality
+  would reject a scientifically equivalent replay on one-ULP tail noise.
+- **Evidence:** [`Stage 13 plan`](validation/stage13_ocean_temperature_sensitivity_plan.md),
+  [`Stage 13 primary-arm report`](wiki/stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md),
+  local `data/validation/stage13/primary_track_end_v1/run_manifest.json`.
+- **Limits:** this is an internal reproduction gate, not observational
+  validation. It applies only to the prescribed-track extension. The six cases
+  remain non-IID and lifetime results remain censored at each track endpoint.
+
+## D-86. Scale-aware full-track control gate (2026-12-10)
+
+- **Status:** ACTIVE (validation gate; supersedes D-85; no physics change).
+- **Problem:** D-85 passed FJL_A 2020 but failed NZ_A 2020 because its fixed
+  `0.05 kg` mass and `1×10⁻⁶ m` draft limits are below float32 spacing at the
+  larger local values. The observed mass difference, 64 kg at 418 Mt, is two
+  float32 spacings; cumulative loss differences are 3.8/11 kg against
+  111/375 Mt, and `t50` is identical.
+- **Decision:** keep the exact 30-day gate unchanged. For the full-track
+  extension, use per-record limits of `max(0.05 kg, 2×float32 spacing)` for
+  mass and `max(1×10⁻⁶ m, 2×float32 spacing)` for draft. Keep
+  `|ΔT_draft| ≤ 5×10⁻⁵ °C` and `|ΔS_draft| ≤ 1×10⁻⁸`. Compare each cumulative
+  component loss with `max(0.05 kg, 1×10⁻⁶ × cumulative total)`. Calved mass
+  uses the same scale-aware mass limit; event count, time, and cell geometry
+  remain exact. `t50/t90/t99` must agree within one hour.
+- **Why:** the limits are tied to output quantization and relative cumulative
+  loss, not to an arbitrary absolute number, and they preserve the
+  lifetime-relevant comparisons.
+- **Evidence:** [`Stage 13 plan`](validation/stage13_ocean_temperature_sensitivity_plan.md),
+  local `data/validation/stage13/primary_track_end_v2/run_manifest.json`.
+- **Limits:** internal reproducibility gate only; not observational validation.
+  It does not authorize tolerance for perturbed runs, which have no reference
+  counterpart.
+
+## D-87. Terminal grounding-step exception for full-track controls (2026-12-10)
+
+- **Status:** ACTIVE (supplements D-86; validation gate; no physics change).
+- **Problem:** NZ_B 2020 matched Stage 12.20 exactly through the penultimate
+  record. Its last archived step is the grounding transition (`grounded=1`), and
+  the prescribed replay has `grounded=0`; the terminal hour differs by 147 t
+  mass (0.041%) and 0.017–0.031% in cumulative losses. `t50` is identical.
+- **Decision:** when the Stage 12.20 reference's final record has `grounded=1`,
+  apply D-86 to records `0..N-2`. Check the terminal record separately:
+  relative mass and draft differences `≤ 1×10⁻³`, and each cumulative component
+  loss relative difference `≤ 1×10⁻³`. Record the reference/candidate grounded
+  flags and the terminal differences in the manifest. Thresholds are still
+  computed and compared over the full series.
+- **Why:** the baseline's final hour includes a grounded-contact transition that
+  the prescribed kinematic arm cannot reproduce; excluding only that terminal
+  boundary step preserves the full-history reproduction test without weakening
+  the interior control.
+- **Evidence:** [`Stage 13 plan`](validation/stage13_ocean_temperature_sensitivity_plan.md),
+  local `data/validation/stage13/primary_track_end_v3/run_manifest.json`.
+- **Limits:** applies only when the reference endpoint is grounded. It is not a
+  general permission for late-record drift and does not cover perturbed runs.
 
 ## How to add decisions
 

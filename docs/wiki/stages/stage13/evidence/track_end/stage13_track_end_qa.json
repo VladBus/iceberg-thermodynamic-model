@@ -1,0 +1,135 @@
+{
+  "manifest_path": "data/validation/stage13/primary_track_end_v4/run_manifest.json",
+  "manifest_status": "PARTIAL_WITH_INVALID_OR_FAILED_RUNS",
+  "duration_mode": "stage12_track_end",
+  "duration_days_by_case": {
+    "FJL_A_2020": 323.7916666666667,
+    "NZ_A_2020": 63.083333333333336,
+    "NZ_B_2020": 160.95833333333334,
+    "FJL_A_2024": 117.54166666666667,
+    "NZ_A_2024": 197.08333333333334,
+    "NZ_B_2024": 49.791666666666664
+  },
+  "control_gate_mode": "long_horizon_scale_aware",
+  "control_gate_tolerances": {
+    "mass_floor_kg": 0.05,
+    "mass_float32_spacings": 2.0,
+    "draft_floor_m": 1e-06,
+    "draft_float32_spacings": 2.0,
+    "ocean_T_draft": 5e-05,
+    "ocean_S_draft": 1e-08,
+    "component_cumulative_relative": 1e-06,
+    "component_cumulative_floor_kg": 0.05,
+    "calved_mass_floor_kg": 0.05,
+    "calved_mass_float32_spacings": 2.0,
+    "threshold_seconds": 3600,
+    "terminal_grounding_mass_relative": 0.001,
+    "terminal_grounding_draft_relative": 0.001,
+    "terminal_grounding_component_relative": 0.001,
+    "mass_loss_basal": 0.02,
+    "t50/t90/t99_seconds": 3600,
+    "calved_event_geometry": "exact"
+  },
+  "run_count": 30,
+  "status_counts": {
+    "COMPLETE": 19,
+    "INVALID_COOLING_TF": 9,
+    "SHORT_RUN": 2
+  },
+  "zero_control_gate": "PASS",
+  "zero_control_comparisons_passed": 6,
+  "maximum_invariant_field_difference": {
+    "time": 0.0,
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "air_T": 0.0,
+    "air_u10": 0.0,
+    "air_v10": 0.0,
+    "siconc": 0.0
+  },
+  "maximum_initial_temperature_offset_error_degC": 8.344650267999576e-08,
+  "curated_near_zero_short_runs": [
+    {
+      "case": "FJL_A_2020",
+      "delta_t_degC": 0.05,
+      "manifest_status": "SHORT_RUN",
+      "analysis_status": "MELTED_OUT_CURATED",
+      "final_mass_fraction": 9.58491462850311e-06,
+      "log": "data/validation/stage13/primary_track_end_v4/FJL_A_2020/dT_p0p05/run.log"
+    },
+    {
+      "case": "FJL_A_2020",
+      "delta_t_degC": 0.1,
+      "manifest_status": "SHORT_RUN",
+      "analysis_status": "MELTED_OUT_CURATED",
+      "final_mass_fraction": 1.263351440236514e-05,
+      "log": "data/validation/stage13/primary_track_end_v4/FJL_A_2020/dT_p0p10/run.log"
+    }
+  ],
+  "invalid_or_failed_runs": [
+    {
+      "case": "FJL_A_2020",
+      "delta_t_degC": -0.05,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/FJL_A_2020/dT_m0p05/run.log"
+    },
+    {
+      "case": "FJL_A_2020",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/FJL_A_2020/dT_m0p10/run.log"
+    },
+    {
+      "case": "NZ_B_2020",
+      "delta_t_degC": -0.05,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/NZ_B_2020/dT_m0p05/run.log"
+    },
+    {
+      "case": "NZ_B_2020",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/NZ_B_2020/dT_m0p10/run.log"
+    },
+    {
+      "case": "FJL_A_2024",
+      "delta_t_degC": -0.05,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/FJL_A_2024/dT_m0p05/run.log"
+    },
+    {
+      "case": "FJL_A_2024",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/FJL_A_2024/dT_m0p10/run.log"
+    },
+    {
+      "case": "NZ_A_2024",
+      "delta_t_degC": -0.05,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/NZ_A_2024/dT_m0p05/run.log"
+    },
+    {
+      "case": "NZ_A_2024",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/NZ_A_2024/dT_m0p10/run.log"
+    },
+    {
+      "case": "NZ_B_2024",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_track_end_v4/NZ_B_2024/dT_m0p10/run.log"
+    }
+  ],
+  "artifacts_exist_and_match_manifest_size": true
+}

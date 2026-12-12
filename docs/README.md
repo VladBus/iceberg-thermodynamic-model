@@ -11,7 +11,7 @@ README.md (project overview)
   └─ docs/README.md                         ← you are here
       ├─ model/README.md                    current physics, equations, status
       ├─ validation/INDEX.md                active, unfinished work only
-      ├─ wiki/INDEX.md                      completed stage reports 3–12
+       ├─ wiki/INDEX.md                      archived stage/substage reports 3–13
       │   └─ wiki/stages/stageXX/README.md  index for one stage
       ├─ references/README.md               literature, data sources, provenance
       ├─ DECISIONS.md                       why a choice was made
@@ -23,7 +23,7 @@ README.md (project overview)
 
 | Need | Authoritative document |
 | --- | --- |
-| Current active work (12.9b thesis/publication; Stage 12 documentation through 12.22d; future ocean-sensitivity experiments planned) | [`validation/INDEX.md`](validation/INDEX.md) |
+| Current active work (Stage 13 controlled ocean-temperature sensitivity; cross-stage thesis/publication work) | [`validation/INDEX.md`](validation/INDEX.md) |
 | Current physics, switches, and limitations | [`model/model_physics_status.md`](model/model_physics_status.md) |
 | Equations, units, and sign conventions | [`model/model_equation_ledger.md`](model/model_equation_ledger.md) |
 | Model narrative | [`model/model_description.md`](model/model_description.md) |
@@ -77,7 +77,7 @@ Run these before committing a documentation change:
 | Whitespace | `git diff --check` is clean. |
 
 Run `python scripts/check_docs_links.py` for current guidance, model,
-references, validation, and Stage 12 reports. Use `--all` to include historical
+references, validation, and stage reports. Use `--all` to include historical
 report bodies and `--anchors` to check heading anchors. Local-only/gitignored
 artifacts are reported separately.
 

@@ -7,6 +7,78 @@ Decisions —
 `docs/DECISIONS.md`, physics status — `docs/model/model_physics_status.md`.
 Full commit list — `git log`.
 
+## Stage 12 closeout and Stage 13 launch (2026-12-10)
+
+- Formally closed Stage 12 with documented limitations through 12.22d and
+  recorded the scope boundary in `docs/wiki/stages/stage12/stage12_closeout.md`.
+- Transferred the unrun controlled ocean-temperature sensitivity to Stage 13;
+  the active protocol, forcing validity gates, and local-data preflight are in
+  `docs/validation/`.
+- Added a standalone-runner temperature-offset option (default zero) with a
+  no-silent-clipping cooling guard and optional velocity columns for prescribed
+  track replay. Existing three-column replay and production defaults are
+  unchanged.
+- Ran and recorded paired one-day `±0.05 °C` FJL_A 2020 pilots and a 30-day
+  `−0.10 °C` NZ_A 2024 pilot after zero-offset replay checks. These are
+  preliminary, not a matrix-level conclusion.
+- Started the sequential six-case, 30-day primary matrix after adding the
+  zero-offset control gate and per-profile cooling guard.
+- Kept thesis and publication work as a cross-stage activity. No model
+  equations, constants, or production defaults changed.
+
+## Stage 13 primary 30-day fixed-track results (2026-12-10)
+
+- Completed the six-case primary prescribed-track matrix. All six zero-offset
+  controls passed; 21 perturbations completed; three cooling scenarios were
+  rejected by the profile freezing-point guard and are excluded from response
+  metrics.
+- Archived the primary-arm results, curated summary, QA record, and figures in
+  `docs/wiki/stages/stage13/`. The overall Stage 13 study remains active:
+  the common cooling grid is incomplete and the optional free-drift arm was
+  not run.
+- Recorded post-run input checksums in a local supplement; run outputs remain
+  gitignored. No model physics or MCOI-submission materials were changed.
+
+## Stage 13 track-end lifetime extension launched (2026-12-10)
+
+- Started the user-approved sequential extension for the six Stage 12.20
+  prescribed trajectories, each ending at its exact archived hourly timestamp.
+- The zero-offset controls run first against the full Stage 12.20 records; the
+  same profile `Tf` guard remains active for every cooling offset. No lifetime
+  result is claimed until the batch manifest and outputs are audited.
+- No new data were downloaded and no MCOI submission materials were changed.
+
+## Stage 13 track-end control-gate audit (2026-12-10)
+
+- The first long zero-offset control (FJL_A 2020, 7,772 records) did not pass the
+  existing bit-exact field comparison after the late-run calving interval.
+- Its final mass and interpolated `t50`/`t90`/`t99` match Stage 12.20; the
+  maximum transient mass difference is 0.03125 kg. The runner correctly stopped
+  before the other long controls and all perturbed runs.
+- Approved D-85, then D-86 after NZ_A 2020 showed that fixed absolute limits
+  were below float32 spacing. D-86 uses scale-aware mass/draft limits,
+  relative cumulative component-loss limits, exact event geometry, and
+  `t50/t90/t99` agreement within one hour.
+- Approved D-87 after NZ_B 2020 matched exactly through its penultimate record:
+  the final archived step is the grounding transition, checked separately with
+  a 0.1% relative limit. A clean `primary_track_end_v4` rerun was launched with
+  controls first; its completion is recorded below.
+- The v4 batch was externally interrupted after two successful controls. Added
+  `--resume`, verified and reused the six track hashes and completed controls,
+  removed only an empty leftover run directory, and continued from NZ_B 2020.
+
+## Stage 13 track-end lifetime arm completed (2026-12-12)
+
+- `primary_track_end_v4` completed: six controls passed; 30 entries total,
+  with 19 `COMPLETE`, 9 `INVALID_COOLING_TF`, and 2 curated near-zero
+  `SHORT_RUN` FJL warming melt-outs.
+- Added the lifetime analysis and evidence/figures. Warming shortens `t50`;
+  valid cooling is limited to NZ_A 2020. Most `t90/t99` remain censored at
+  track endpoints.
+- Archived `stage13_track_end_lifetime_extension.md` and updated Stage 13
+  indexes. Stage 13 remains active for optional free-drift/reduced-cooling
+  follow-ups; no model physics or MCOI materials changed.
+
 ## Stage 12 documentation consolidation (2026-12-04)
 
 - Corrected the current status to **Stage 12 current, not formally closed**:

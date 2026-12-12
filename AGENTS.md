@@ -9,15 +9,24 @@ in `KNOWN_ISSUES.md`; the documentation map is `docs/README.md`.
 - **Stage 11 is frozen** as a research artifact. Do not present it as a
   production-validated prognostic ocean; see
   `docs/wiki/stages/stage11/STAGE11_FREEZE.md`.
-- **Stage 12 is CURRENT — not formally closed.** The documentation set is
-  consolidated through 12.22d. Stage 12.8 validation, 12.9a acquisition,
-  12.10 voxel improvements, 12.11–12.20 audits, 12.21 forcing figures, and
-  12.22 Enderlin23 submarine-melt validation are complete. Stage 12.22 is
-  validation only (no calibration): 190 existing cases, 8³/12.5 m, prescribed
+- **Stage 12 is CLOSED WITH DOCUMENTED LIMITATIONS (2026-12-10).** Its report
+  set runs through 12.22d; the formal scope closeout is
+  `docs/wiki/stages/stage12/stage12_closeout.md`. Stage 12.22 is validation
+  only (no calibration): 190 existing cases, 8³/12.5 m, prescribed
   trajectories, seven independence groups; it is not a full-resolution or
-  production validation. Planned ocean warming/cooling sensitivity experiments
-  against the 2020/2024 references have not been run. Active work is
-  publications, the master's thesis (12.9b), and that planned follow-up. See
+  production validation.
+- **Stage 13 is CURRENT — controlled ocean-temperature sensitivity.** The
+  primary 30-day prescribed-track matrix is reported as a partial scenario grid:
+  six controls passed, 21 perturbations completed, and three cooling scenarios
+  were rejected by the profile freezing-point guard. The report and active
+  follow-up plan are in `docs/wiki/stages/stage13/` and `docs/validation/INDEX.md`.
+  The track-end lifetime arm is complete: six controls passed, 15 valid
+  perturbations (including two curated near-zero melt-outs), and 9 cooling
+  cells rejected by the profile `Tf` guard. The report is in
+  `docs/wiki/stages/stage13/stage13_track_end_lifetime_extension.md`. Stage 13
+  remains active for optional free-drift/reduced-cooling follow-ups; there is no
+  common complete cooling matrix or free-drift result. Thesis and publication
+  work continues across stages and is not a Stage 12 closure gate. See
   `docs/wiki/INDEX.md` and `docs/validation/INDEX.md`.
 - Check `docs/model/model_physics_status.md`, `docs/DECISIONS.md`, and
   `KNOWN_ISSUES.md` before making claims about physics, switches, or open issues.

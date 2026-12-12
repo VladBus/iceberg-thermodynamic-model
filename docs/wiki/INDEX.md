@@ -1,7 +1,8 @@
 # Historical Stage Archive
 
-`docs/wiki/stages/` is the permanent archive for completed stage reports and
-their curated evidence. Current work does not belong here until its stage closes.
+`docs/wiki/stages/` is the permanent archive for completed stage or substage
+reports and curated evidence. Unfinished work remains in `docs/validation/`;
+archiving a completed arm does not imply that the broader stage is closed.
 
 ## Stages
 
@@ -16,7 +17,8 @@ their curated evidence. Current work does not belong here until its stage closes
 | 9 | [`stages/stage09/`](stages/stage09/) | Lagrangian iceberg model reconstruction and verification |
 | 10 | [`stages/stage10/`](stages/stage10/) | Iceberg thermodynamics modernization, audits, and observational studies |
 | 11 | [`stages/stage11/`](stages/stage11/) | Frozen Stage 11 reports, freeze record, evidence, and figures |
-| 12 | [`stages/stage12/`](stages/stage12/) | Stage 12 reports and evidence through 12.22d; Stage 12 is current, not formally closed; planned ocean warming/cooling sensitivity experiments remain unrun |
+| 12 | [`stages/stage12/`](stages/stage12/) | Stage 12 reports through 12.22d and formal closeout with documented limitations (2026-12-10) |
+| 13 | [`stages/stage13/`](stages/stage13/) | Completed primary 30-day and track-end lifetime sensitivity arms; overall Stage 13 remains active |
 
 Every stage folder has a `README.md` with its report index and scope.
 
@@ -28,18 +30,28 @@ unresolved. The authoritative record is
 `stages/stage11/STAGE11_FREEZE.md`; the consolidated summary is
 `stages/stage11/SUMMARY.md`.
 
-## Stage 12 status
+## Stage 12 closeout and current Stage 13 work
 
-Stage 12 is **current and not formally closed**. Its report/evidence set is
-consolidated through 12.22d: 12.9a acquisition, 12.10–12.20 voxel/reference
-audits, 12.21 forcing figures, and 12.22 Enderlin23 validation are archived in
-[`stages/stage12/`](stages/stage12/). **12.9a daily-forcing acquisition is
-COMPLETE (2026-11-07)** with 24/24 months for ERA5, GLORYS12, and WAM; no further
-downloads are needed. **12.9b thesis/publication work** is active. Planned ocean
-warming/cooling sensitivity experiments against the 2020/2024 references have
-not been run. Stage 12.8 fallback-forcing results are exploratory lower bounds,
-not daily-forcing validation; Stage 12.22 is validation only, without
-calibration.
+Stage 12 was **closed with documented limitations on 2026-12-10**. Its
+report/evidence set through 12.22d and the scope handoff are archived in
+[`stages/stage12/`](stages/stage12/); the closeout record is
+[`stage12_closeout.md`](stages/stage12/stage12_closeout.md). **12.9a
+daily-forcing acquisition is COMPLETE (2026-11-07)** with 24/24 months for
+ERA5, GLORYS12, and WAM; the tracked manifests are provenance, not proof that
+the gitignored data files are available in a given checkout. The controlled
+temperature-sensitivity study was not run in Stage 12 and is transferred to
+the current Stage 13 workspace:
+[`docs/validation/INDEX.md`](../validation/INDEX.md). Thesis and publication
+work continues across stages. Stage 12.8 fallback-forcing results remain
+exploratory lower bounds; Stage 12.22 remains validation only, without
+calibration. The Stage 13 primary 30-day and track-end lifetime arms are
+archived at
+[`stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md`](stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md)
+and
+[`stages/stage13/stage13_track_end_lifetime_extension.md`](stages/stage13/stage13_track_end_lifetime_extension.md).
+The overall Stage 13 study remains active for optional free-drift and
+reduced-cooling follow-ups, tracked in
+[`docs/validation/INDEX.md`](../validation/INDEX.md).
 
 ## Cross-cutting topics
 

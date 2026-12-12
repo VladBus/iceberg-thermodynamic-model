@@ -512,7 +512,7 @@ def plot_paired_mass_response(
     ax.axvline(0.0, color="0.65", linewidth=0.8, linestyle=":")
     ax.set(
         xlabel="uniform ocean-temperature offset, ΔT [°C]",
-        ylabel="day-30 mass change vs zero control [Mt]\n(positive = more mass retained)",
+        ylabel="day-30 mass change vs zero control [10³ t]\n(positive = more mass retained)",
         xlim=(-0.115, 0.115),
     )
     ax.set_xticks(OFFSETS, [f"{value:+.2f}" for value in OFFSETS])
@@ -612,7 +612,7 @@ def plot_component_response(
         ax.set_xticks(OFFSETS, [f"{value:+.2f}" for value in OFFSETS])
         ax.grid(alpha=0.22)
         ax.set_xlabel("ΔT [°C]")
-        ax.set_ylabel("change in cumulative melt vs control, Mt")
+        ax.set_ylabel("Δ cumulative melt vs control, 10³ t")
     fig.legend(loc="lower center", ncol=2, frameon=False, fontsize=8)
     fig.text(0.5, 0.035, invalid_note, ha="center", fontsize=7.5)
     fig.subplots_adjust(left=0.09, right=0.99, top=0.92, bottom=0.20, hspace=0.25, wspace=0.18)

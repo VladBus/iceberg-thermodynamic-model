@@ -95,7 +95,7 @@ control. **Positive values mean more mass retained; negative values mean less
 mass retained.** Values are paired by case, not pooled as independent
 replicates.
 
-| Case | Control mass loss [%] | `−0.10 °C` [Mt] | `−0.05 °C` [Mt] | `+0.05 °C` [Mt] | `+0.10 °C` [Mt] |
+| Case | Control mass loss [%] | `−0.10 °C` [10³ t] | `−0.05 °C` [10³ t] | `+0.05 °C` [10³ t] | `+0.10 °C` [10³ t] |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | FJL_A 2020 | 18.379 | INVALID | +7.387 | −6.674 | −13.519 |
 | NZ_A 2020 | 38.289 | +7.572 | +4.528 | −8.790 | −18.019 |
@@ -106,19 +106,21 @@ replicates.
 
 For the valid pairs, cooling retained more mass than the control and warming
 retained less. The case-specific day-30 retention changes range from **+4.528
-to +7.951 Mt** at `−0.05 °C`, **+7.572 to +14.506 Mt** at `−0.10 °C`,
-**−5.770 to −8.790 Mt** at `+0.05 °C`, and **−11.462 to −20.428 Mt** at
-`+0.10 °C`. These ranges describe the tested cases only; they are not regional
-population estimates.
+to +7.951 thousand t** at `−0.05 °C`, **+7.572 to +14.506 thousand t** at
+`−0.10 °C`, **−5.770 to −8.790 thousand t** at `+0.05 °C`, and **−11.462 to
+−20.428 thousand t** at `+0.10 °C` (1 thousand t = 10³ t = 10⁶ kg). These
+ranges describe the tested cases only; they are not regional population
+estimates.
 
 Control runs lost 17.54–47.60% of initial mass over 30 days. No valid run
 reached `t50` or `t90`; even the largest loss was 49.8465% at NZ_A 2024 with
 `+0.10 °C`. Thus this matrix does not establish a lifetime response.
 
-Basal losses were 39.733–104.534 Mt and lateral losses 94.354–345.144 Mt.
-Surface mass loss and calving were zero in all valid 30-day runs; recorded
-flush/removal mass was 1.133–3.848 Mt. At-draft thermal forcing was recomputed
-from the output `ocean_T_draft`, salinity mass fraction, and draft using the
+Basal losses were 39.733–104.534 thousand t and lateral losses 94.354–345.144
+thousand t. Surface mass loss and calving were zero in all valid 30-day runs;
+recorded flush/removal mass was 1.133–3.848 thousand t. At-draft thermal
+forcing was recomputed from the output `ocean_T_draft`, salinity mass fraction,
+and draft using the
 implemented `ocean_freezing_point` relation in `src/iceberg_types.f90`; the
 valid-run mean forcing ranged from 1.137 to 3.074 °C.
 GLORYS `thetao` is potential temperature; the diagnostic follows the model's
@@ -209,13 +211,13 @@ crosses the model-consistent `Tf(S,p)` guard.
 
 ## TESTS
 
-- `python python/tests/test_stage13_primary_matrix.py` — 2 checks, 0 errors.
+- `python python/tests/test_stage13_primary_matrix.py` — 4 checks, 0 errors.
 - Manifest-driven analysis read all 27 completed NetCDF/energy outputs and
   verified the six zero-control gates, fixed-track/atmosphere invariants,
   requested initial temperature offsets, and 30-day record coverage.
 - The [QA record](evidence/stage13_primary_30d_qa.json) retains status counts,
   invalid cases, and invariant-field checks.
-- `scripts/check_docs_links.py` — 318 local links checked, 0 broken;
+- `scripts/check_docs_links.py` — 331 local links checked, 0 broken;
   `git diff --check` — clean.
 
 ## TODO UPDATED
@@ -226,8 +228,9 @@ primary-arm report without closing the overall Stage 13 study.
 
 ## GIT
 
-No commit or push was made. Raw run outputs and the provenance supplement
-remain under the gitignored `data/validation/stage13/`.
+The report and its evidence/figures were archived in commit `85d0d3b`; a
+follow-up commit corrected mass units and figure labels. Raw run outputs and the
+provenance supplement remain under the gitignored `data/validation/stage13/`.
 
 ## NEXT
 

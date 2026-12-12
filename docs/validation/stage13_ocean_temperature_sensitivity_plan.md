@@ -200,9 +200,9 @@ The first approved long-horizon gate used fixed absolute limits:
 `|Δcalved_mass| ≤ 0.05 kg`, with exact event metadata and `t50/t90/t99` within
 one hourly step. The `primary_track_end_v2` rerun passed FJL_A 2020 under this
 gate but failed NZ_A 2020: maximum `|Δmass|` was 64 kg at a local mass of
-418 Mt (two float32 spacings), and cumulative basal/lateral-loss differences
-were 3.8/11.0 kg against totals of 111/375 Mt. The `t50` crossing was identical
-and `t90/t99` were unreached in both series. Thus the fixed 0.05 kg limit is
+418 thousand t (two float32 spacings), and cumulative basal/lateral-loss
+differences were 3.8/11.0 kg against totals of 111/375 thousand t. The `t50`
+crossing was identical and `t90/t99` were unreached in both series. Thus the fixed 0.05 kg limit is
 below the output's float32 quantization at this mass; it is not evidence of a
 physical-model divergence. D-86 now supersedes D-85 with a scale-aware gate:
 mass `max(0.05 kg, 2×float32 spacing)`, draft

@@ -1287,9 +1287,9 @@ remains unchanged until the production-default decision in 11.7F.
 - **Status:** ACTIVE (validation gate; supersedes D-85; no physics change).
 - **Problem:** D-85 passed FJL_A 2020 but failed NZ_A 2020 because its fixed
   `0.05 kg` mass and `1×10⁻⁶ m` draft limits are below float32 spacing at the
-  larger local values. The observed mass difference, 64 kg at 418 Mt, is two
-  float32 spacings; cumulative loss differences are 3.8/11 kg against
-  111/375 Mt, and `t50` is identical.
+  larger local values. The observed mass difference, 64 kg at 418 thousand t, is
+  two float32 spacings; cumulative loss differences are 3.8/11 kg against
+  111/375 thousand t, and `t50` is identical.
 - **Decision:** keep the exact 30-day gate unchanged. For the full-track
   extension, use per-record limits of `max(0.05 kg, 2×float32 spacing)` for
   mass and `max(1×10⁻⁶ m, 2×float32 spacing)` for draft. Keep

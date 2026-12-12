@@ -1,0 +1,47 @@
+{
+  "manifest": "data/validation/stage13/primary_30d_v2/run_manifest.json",
+  "manifest_status": "PARTIAL_WITH_INVALID_OR_FAILED_RUNS",
+  "duration_days": 30,
+  "dt_seconds": 3600,
+  "run_count": 30,
+  "status_counts": {
+    "COMPLETE": 27,
+    "INVALID_COOLING_TF": 3
+  },
+  "zero_control_gate": "PASS",
+  "control_comparisons_passed": 6,
+  "maximum_invariant_field_difference": {
+    "time": 0.0,
+    "latitude": 0.0,
+    "longitude": 0.0,
+    "air_T": 0.0,
+    "air_u10": 0.0,
+    "air_v10": 0.0,
+    "siconc": 0.0
+  },
+  "maximum_initial_temperature_offset_error_degC": 8.344650267999576e-08,
+  "invalid_runs": [
+    {
+      "case": "FJL_A_2020",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_30d_v2/FJL_A_2020/dT_m0p10/run.log"
+    },
+    {
+      "case": "FJL_A_2024",
+      "delta_t_degC": -0.05,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_30d_v2/FJL_A_2024/dT_m0p05/run.log"
+    },
+    {
+      "case": "FJL_A_2024",
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "log": "data/validation/stage13/primary_30d_v2/FJL_A_2024/dT_m0p10/run.log"
+    }
+  ],
+  "manifest_artifacts_exist_and_match_size": true
+}

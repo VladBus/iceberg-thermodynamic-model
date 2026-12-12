@@ -1,0 +1,1601 @@
+{
+  "stage": "13",
+  "study": "controlled ocean-temperature sensitivity",
+  "arm": "prescribed baseline trajectories",
+  "status": "PARTIAL_WITH_INVALID_OR_FAILED_RUNS",
+  "canonical_batch": "primary_30d_v2",
+  "canonical_run_manifest_path_local": "data/validation/stage13/primary_30d_v2/run_manifest.json",
+  "canonical_run_manifest_sha256": "e002da084b386117c33fcb7f48815291919618700d3e6d9f8a11935391d45253",
+  "source_commit": "79c4e8b78fa825a00a1b0094832a00e16d3c8ba5",
+  "worktree_changes_present": true,
+  "executable_sha256": "83826e8a0691229004fee1c338e7893e21c62752d9c8cac10d948b9cd0f6f7f5",
+  "duration_days": 30,
+  "dt_seconds": 3600,
+  "candidate_offsets_degC": [
+    0.0,
+    -0.05,
+    0.05,
+    -0.1,
+    0.1
+  ],
+  "selected_cases": [
+    "FJL_A_2020",
+    "NZ_A_2020",
+    "NZ_B_2020",
+    "FJL_A_2024",
+    "NZ_A_2024",
+    "NZ_B_2024"
+  ],
+  "zero_control_gate": "PASS",
+  "report_analysis_script_sha256": "723ee81e26b129cbdd670984ff34ff13ba972376142dcd9985f4d7fef7eee523",
+  "runs": [
+    {
+      "case": "FJL_A_2020",
+      "year": 2020,
+      "delta_t_degC": 0.0,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 816187.92088,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 66272434.423,
+        "lateral_loss_kg": 99627490.502,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 11085.94806,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 41837.481168,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 742731008.0,
+        "mean_delta_t_degC": 1.9889330992
+      },
+      "trajectory_sha256": "0fede49320a02c493a027b1b09854db22bfe47476e8458e191dfa25e320e504c",
+      "control_comparison": {
+        "reference": "data/validation/stage12.20/final/FJL_A_2020/run.nc",
+        "candidate": "data/validation/stage13/primary_30d_v2/FJL_A_2020/dT_0p00/run.nc",
+        "expected_records": 721,
+        "passed": true,
+        "exact_variable_max_abs_diff": {
+          "time": 0.0,
+          "mass": 0.0,
+          "draft": 0.0,
+          "ocean_T_draft": 0.0,
+          "ocean_S_draft": 0.0,
+          "mass_loss_lateral": 0.0,
+          "mass_loss_surface": 0.0,
+          "mass_loss_vapor": 0.0,
+          "mass_loss_wave": 0.0
+        },
+        "basal_loss_max_abs_diff_kg": 0.0,
+        "errors": []
+      },
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "8ec93c35d880f7032ab5c7583d29a2919ccd638fd301fa5ed4348d02d5c2e95c"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "ce6a78d796db2a4a48e6b8bc65cacd77cb807ee37d11d43729f3f7f0dc9aad9a"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "8607e002ce7c5770021ad55a0f6155b5bb271c4d50b55f2eacab808bc48ed23c"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "106a91e67c2f5b3f0204827a7bd41d78385f00b60cafd1f7efb58733dd14bee9"
+        },
+        "run.log": {
+          "size_bytes": 3089,
+          "sha256": "0ea0b8b63e887ed9163c7eaff1af3e95a8341b53d9ba126cfc3955fb06573901"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2020",
+      "year": 2020,
+      "delta_t_degC": 0.0,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 616938.76044,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 78788778.74,
+        "lateral_loss_kg": 266853834.68,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 77354.242274,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 38772.397359,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 561414272.0,
+        "mean_delta_t_degC": 2.3185628358
+      },
+      "trajectory_sha256": "12ae91c54027e4df0bc40ab9893d958f546f9137cae62e9c6df5b0271676bcf5",
+      "control_comparison": {
+        "reference": "data/validation/stage12.20/final/NZ_A_2020/run.nc",
+        "candidate": "data/validation/stage13/primary_30d_v2/NZ_A_2020/dT_0p00/run.nc",
+        "expected_records": 721,
+        "passed": true,
+        "exact_variable_max_abs_diff": {
+          "time": 0.0,
+          "mass": 0.0,
+          "draft": 0.0,
+          "ocean_T_draft": 0.0,
+          "ocean_S_draft": 0.0,
+          "mass_loss_lateral": 0.0,
+          "mass_loss_surface": 0.0,
+          "mass_loss_vapor": 0.0,
+          "mass_loss_wave": 0.0
+        },
+        "basal_loss_max_abs_diff_kg": 0.0,
+        "errors": []
+      },
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "3019295de754abf01e416a8ff46e2d6d638eb9d1a4f12e04436a70c47d480d3c"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "319d7bf8280f7b26571115fd72a6b0044dbe9502f6aa2137bcf24b3cfebdbbdd"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "9b94ad77369c23d7db646ed0abda09b5be87837739b9ddd35754aae5b98a12b8"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "e40cc3710075b494a99a2f961bda4f544ffdb8de0f8a5edc6d981c8cfc4b2286"
+        },
+        "run.log": {
+          "size_bytes": 3084,
+          "sha256": "e743ba8be4bb0fcb2f78cffd5e0a23aff4e06bf2730cdcebcc19784fbbaa5ca3"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2020",
+      "year": 2020,
+      "delta_t_degC": 0.0,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 824548.57143,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 42197627.244,
+        "lateral_loss_kg": 116152412.99,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 30706.067547,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42484.027723,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 750339200.0,
+        "mean_delta_t_degC": 1.2347917197
+      },
+      "trajectory_sha256": "767d46a137c4eead6a61a3c2f9638838b6ac61c50ec22ec5a581457f977f6b90",
+      "control_comparison": {
+        "reference": "data/validation/stage12.20/final/NZ_B_2020/run.nc",
+        "candidate": "data/validation/stage13/primary_30d_v2/NZ_B_2020/dT_0p00/run.nc",
+        "expected_records": 721,
+        "passed": true,
+        "exact_variable_max_abs_diff": {
+          "time": 0.0,
+          "mass": 0.0,
+          "draft": 0.0,
+          "ocean_T_draft": 0.0,
+          "ocean_S_draft": 0.0,
+          "mass_loss_lateral": 0.0,
+          "mass_loss_surface": 0.0,
+          "mass_loss_vapor": 0.0,
+          "mass_loss_wave": 0.0
+        },
+        "basal_loss_max_abs_diff_kg": 0.0,
+        "errors": []
+      },
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "e83d418f58e88363cdfd4436018e71a95e9a90e6d10fce8be985285f4edc1394"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "25c7a28ca3fdea1b386f24b63a220cd0d81e1013a1eec4929a48b66fda1f3776"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "5593348458d8031ea577eacd06de076c463f86b2a4167570dcbaf2d5cfda6ee7"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "fec7279805c7cfc6849eb2e5071d1d494a69e0a29ee11856db2b10b47cf427fc"
+        },
+        "run.log": {
+          "size_bytes": 3082,
+          "sha256": "f409b8bb1324359e91f7202d2e20771091745fec2aad1d692d086da7f7e5ba17"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2024",
+      "year": 2024,
+      "delta_t_degC": 0.0,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 808275.05934,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 75849303.242,
+        "lateral_loss_kg": 97209362.39,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": -1446.3606723,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 43078.685972,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 735530304.0,
+        "mean_delta_t_degC": 2.4394245057
+      },
+      "trajectory_sha256": "2b8cf81805cdf30305377eee547234cb86e403dd4c1d3a4c2efb241d35e96a94",
+      "control_comparison": {
+        "reference": "data/validation/stage12.20/final/FJL_A_2024/run.nc",
+        "candidate": "data/validation/stage13/primary_30d_v2/FJL_A_2024/dT_0p00/run.nc",
+        "expected_records": 721,
+        "passed": true,
+        "exact_variable_max_abs_diff": {
+          "time": 0.0,
+          "mass": 0.0,
+          "draft": 0.0,
+          "ocean_T_draft": 0.0,
+          "ocean_S_draft": 0.0,
+          "mass_loss_lateral": 0.0,
+          "mass_loss_surface": 0.0,
+          "mass_loss_vapor": 0.0,
+          "mass_loss_wave": 0.0
+        },
+        "basal_loss_max_abs_diff_kg": 0.0,
+        "errors": []
+      },
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "78b9eb7230bc9deb382405433afdff380199af338f426f379663c747c470d4e5"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "9b138b8cafbb154b6747aeb208c87989d807f90c2b70cb4128cecb136e08cc9e"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "a7140f327162d9b56bc62ff1790ad3a7a984c09d4b7cee68e63784241ea68671"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "6c9c9f6272e89702875e11bdf47511430cb275779c6736bb9054a48f5f2c1d83"
+        },
+        "run.log": {
+          "size_bytes": 3089,
+          "sha256": "9408b7094e0c384b1155627f9b4d68bcce2660955ce6d014cb04e7d57dd3bf08"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2024",
+      "year": 2024,
+      "delta_t_degC": 0.0,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 523897.70549,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 99671729.912,
+        "lateral_loss_kg": 329854246.74,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 60106.81328,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 37091.079569,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 476746912.0,
+        "mean_delta_t_degC": 2.9714053385
+      },
+      "trajectory_sha256": "594862326b867c58c11bd89f16f356a721703087fe615a1350ae50c3ee5791bf",
+      "control_comparison": {
+        "reference": "data/validation/stage12.20/final/NZ_A_2024/run.nc",
+        "candidate": "data/validation/stage13/primary_30d_v2/NZ_A_2024/dT_0p00/run.nc",
+        "expected_records": 721,
+        "passed": true,
+        "exact_variable_max_abs_diff": {
+          "time": 0.0,
+          "mass": 0.0,
+          "draft": 0.0,
+          "ocean_T_draft": 0.0,
+          "ocean_S_draft": 0.0,
+          "mass_loss_lateral": 0.0,
+          "mass_loss_surface": 0.0,
+          "mass_loss_vapor": 0.0,
+          "mass_loss_wave": 0.0
+        },
+        "basal_loss_max_abs_diff_kg": 0.015625,
+        "errors": []
+      },
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "0e7f3eb229808d13bc5c700f995be761220520be5a63d4e691221e782c73cf3a"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "12db52560f966dd3ac1a2096e7da07a2a3e5114bf0545915a6f3f06fd4dbd88f"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "cc502f3cfb598b2b9fd0bdd900c0b2d74e74983eb5fc0617c55d687e1c173b82"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "41a8955e81a11662444d490d5b290f3bf2701cb65b17c7b4be60ac66afb777dc"
+        },
+        "run.log": {
+          "size_bytes": 3084,
+          "sha256": "412da2a286206783a4ccabf2c679d18d013e7e7ac12b8cb2633ba3d6395ea06c"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2024",
+      "year": 2024,
+      "delta_t_degC": 0.0,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 746290.07473,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 55196718.682,
+        "lateral_loss_kg": 173756773.91,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 26583.786585,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 40569.317582,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 679123968.0,
+        "mean_delta_t_degC": 1.5451750724
+      },
+      "trajectory_sha256": "79d2428922458662b547978ea73e78701cadcd4bf029dd66746dc267ba60f423",
+      "control_comparison": {
+        "reference": "data/validation/stage12.20/final/NZ_B_2024/run.nc",
+        "candidate": "data/validation/stage13/primary_30d_v2/NZ_B_2024/dT_0p00/run.nc",
+        "expected_records": 721,
+        "passed": true,
+        "exact_variable_max_abs_diff": {
+          "time": 0.0,
+          "mass": 0.0,
+          "draft": 0.0,
+          "ocean_T_draft": 0.0,
+          "ocean_S_draft": 0.0,
+          "mass_loss_lateral": 0.0,
+          "mass_loss_surface": 0.0,
+          "mass_loss_vapor": 0.0,
+          "mass_loss_wave": 0.0
+        },
+        "basal_loss_max_abs_diff_kg": 0.0,
+        "errors": []
+      },
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "16b3afd29bbad304de3b472e4209dc9f82f6d1938a926a78306ab3df8da73937"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "eefa01537b20e47b54f85aa26c21dc08fbe718ba0414fc4f76f7ea44e1673f31"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "bf793406fd33aa081a5ec5fd2993e4c7ecc44c8cb0323eaab1f4dd000aa30c39"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "fb0a90a0780afb9013804d8f0ec858e4653fe6c65d95e8d0348ee15762889446"
+        },
+        "run.log": {
+          "size_bytes": 3082,
+          "sha256": "7e017b072d0b2e42b7820c30e6f0cbd6488de2e0135bb85ce8ef7a8e8844439f"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2020",
+      "year": 2020,
+      "delta_t_degC": -0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 824306.0044,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 64179465.0,
+        "lateral_loss_kg": 94381860.767,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 11063.650299,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 41966.786879,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 750118464.0,
+        "mean_delta_t_degC": 1.9412290922
+      },
+      "trajectory_sha256": "0fede49320a02c493a027b1b09854db22bfe47476e8458e191dfa25e320e504c",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "626c674b9a5491c6f1bae96e11ae30277c2f3d1eef2c4ff788edc2ca219b8c4b"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "2511501e8ee9923c72bde8daafaad6ceeafbf1fb5ed9eb8256da94cf71f61fe7"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "d875162bf6af2af8a1e66ed71db046e207a573e07be69b9f5de33761dc772083"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "b4a6d232d93815601f55aa796b1da3f4e1d78779462a597f498983872fb2746b"
+        },
+        "run.log": {
+          "size_bytes": 3152,
+          "sha256": "ac791247495d0b22e0c861516d4595e248c18095cad2c669c9cad411e3612a08"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2020",
+      "year": 2020,
+      "delta_t_degC": 0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 808853.59121,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 67690608.053,
+        "lateral_loss_kg": 104843354.89,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 11108.33881,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 41724.369057,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 736056768.0,
+        "mean_delta_t_degC": 2.0373997094
+      },
+      "trajectory_sha256": "0fede49320a02c493a027b1b09854db22bfe47476e8458e191dfa25e320e504c",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "e93b3f50332f9aa5ffc2a864090ac40ec7124df30b04c25e876b7ef2b9f137c7"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "fc55316ea8bff1e2284efbf239d0246b943d199a3849eab71846888f2dd4c662"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "e99af0b0e60e1af353ad7519907d236ac738335c01c2d111ff44a92ba821690c"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "eaaabbe837c5ee8a9c1d35df2f9b07bf41398d28416d52a47d976e6a4bdc82ac"
+        },
+        "run.log": {
+          "size_bytes": 3151,
+          "sha256": "42490d22868e535afc12e95f670f0f111ad3173d4081d1765ed0346feb93f6b1"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2020",
+      "year": 2020,
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "returncode": 3,
+      "simulated_seconds": null,
+      "summary": null,
+      "trajectory_sha256": "0fede49320a02c493a027b1b09854db22bfe47476e8458e191dfa25e320e504c",
+      "control_comparison": null,
+      "artifacts": {
+        "run.log": {
+          "size_bytes": 2310,
+          "sha256": "7839390d0fdbb02ec3b2c7ab2395fed7f21934b4bbb5ef4cd397f1f150960614"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2020",
+      "year": 2020,
+      "delta_t_degC": 0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 801331.9033,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 69026577.935,
+        "lateral_loss_kg": 110285476.4,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 11130.475839,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 41609.65456,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 729212032.0,
+        "mean_delta_t_degC": 2.0859661652
+      },
+      "trajectory_sha256": "0fede49320a02c493a027b1b09854db22bfe47476e8458e191dfa25e320e504c",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "8ba556ed8acf61397395100d2e3238d128342d11b406273b4717fa17d98ca35c"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "caf60af2c9a0126e8dc6ddf3f7a4ec5146e37e3c9ff45f2a76a2a7b2f3422f53"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "51cee277bbdee833d4f2a580db01ca7415740159c3ebadf8a1c55551f9e7872a"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "6ce18c8d233af815ea60e093a8df0d78cec8908203ab81b0e75a1c3c18d30a56"
+        },
+        "run.log": {
+          "size_bytes": 3151,
+          "sha256": "fa819b74cd3aa440c04c374cefef243662b867817448bb799adab503f34a64a0"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2020",
+      "year": 2020,
+      "delta_t_degC": -0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 621914.93626,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 76798653.697,
+        "lateral_loss_kg": 264328148.03,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 77510.180095,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 38861.206847,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 565942592.0,
+        "mean_delta_t_degC": 2.2686663223
+      },
+      "trajectory_sha256": "12ae91c54027e4df0bc40ab9893d958f546f9137cae62e9c6df5b0271676bcf5",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "faa66afddf4d08be6d307b35b832a324fff03cb501acf17bb93ccb4812e268e2"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "fd9055c14eca555806d0537292813d81fdab40204a7bc4fc563510066fe24281"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "2e550dfcfa4489b836bfb07fd1d0a41cae1502f0f19ecf25109d59c9bd081601"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "305a56121a6ba6def930c46e053ec003d209e0f0ab3276438e2956a28138b2d8"
+        },
+        "run.log": {
+          "size_bytes": 3147,
+          "sha256": "df14136b811f54d6b0d09a61dcd14cec742a6cac5ddfa049bfb31183fc469be2"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2020",
+      "year": 2020,
+      "delta_t_degC": 0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 607279.82418,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 82062049.383,
+        "lateral_loss_kg": 272268873.84,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 77016.172048,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 38586.246289,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 552624640.0,
+        "mean_delta_t_degC": 2.3683640682
+      },
+      "trajectory_sha256": "12ae91c54027e4df0bc40ab9893d958f546f9137cae62e9c6df5b0271676bcf5",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "dcf4b96d1518a2c8b926f381e57c995e6bf38adee66902cae5ecf6ab1a67568a"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "77e0b053e2361d056fa5e9b9451486937c1fd559811d42b42723641760bb1bda"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "541ddf92030abbfb7026a39ff9f5b43aaa1e2f75abeb56a8d932bfb875af7020"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "d84f2e099f16447394bd9690337e48ebfff3189522ffe914d498376f030cb3ab"
+        },
+        "run.log": {
+          "size_bytes": 3146,
+          "sha256": "b0e28940e4a04d5be669194b519a4354f5b5f0612e43f76319d0dec28641dcfa"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2020",
+      "year": 2020,
+      "delta_t_degC": -0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 625259.11209,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 76239194.93,
+        "lateral_loss_kg": 261871589.66,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 77661.206128,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 38927.985556,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 568985792.0,
+        "mean_delta_t_degC": 2.2187209189
+      },
+      "trajectory_sha256": "12ae91c54027e4df0bc40ab9893d958f546f9137cae62e9c6df5b0271676bcf5",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "0bdb123032932a7062bfc3ed9f5f29990c76add5085b871177ac8e18b11a288d"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "1e20fe7d096d51ffe46ac501205ceeb33a1ea888f272f9d3b3a3a399bc157ce0"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "5f84a2d4dbd6e84faaaeb58cc5f590592daea48ca5f8f55e7548cff8f2a91ab6"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "9b4a32cc208f9873460aed0fcc0a3d07f5f2396fd6548614b6a9841ba54737f3"
+        },
+        "run.log": {
+          "size_bytes": 3147,
+          "sha256": "66a4d640bf7f95f5c758ef60b76abb8b929cb48881e347b64784919d2ef929fe"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2020",
+      "year": 2020,
+      "delta_t_degC": 0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 597138.0044,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 83550553.41,
+        "lateral_loss_kg": 279937362.71,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 76637.060418,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 38416.840375,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 543395584.0,
+        "mean_delta_t_degC": 2.4182467891
+      },
+      "trajectory_sha256": "12ae91c54027e4df0bc40ab9893d958f546f9137cae62e9c6df5b0271676bcf5",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "10967abb17db75a785b37ab8313ff8cd8af85a0c31cd41b26128dc819df0beb5"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "0710c609a079ed697ea71c29e7f7691969865b1d073e03510f1306f7cad8aac7"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "8bec05c3d4ca62433e3db5d692bfd7043981a3c5859c7570a5e06e2874ad2aa7"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "08e56bdd076056b9637fd7c5e7cb9529f98b9c25916f1544e34d948c22b1d918"
+        },
+        "run.log": {
+          "size_bytes": 3146,
+          "sha256": "cdc4a5e19c46c26bbb85350c0a6790be1c735bed2f8b058756cc5f95bfbd41e8"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2020",
+      "year": 2020,
+      "delta_t_degC": -0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 832513.33626,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 40886927.751,
+        "lateral_loss_kg": 110342729.69,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 30812.683035,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42612.634416,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 757587136.0,
+        "mean_delta_t_degC": 1.1852748468
+      },
+      "trajectory_sha256": "767d46a137c4eead6a61a3c2f9638838b6ac61c50ec22ec5a581457f977f6b90",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "eedf54ed82732b731655cb4ed034240559ad514a6dc30e869f34d94b0b5385e6"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "cff2b38cb7c20d8d3357091d723b820cf12252f3c4975baf4dfd0e7b13d3f819"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "442ca1902b4b4c3cb5eb0a8b19be2dcc454bd7bede45a202af447953fab89fc5"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "d1e8253ed0d7cb8c7edefe401229a202fe9f58d80f3e9e77c30bad64b5a32a34"
+        },
+        "run.log": {
+          "size_bytes": 3145,
+          "sha256": "b477535f8c228085b4a1581c4357cf22227abbf4039af374d5494f5ce1648766"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2020",
+      "year": 2020,
+      "delta_t_degC": 0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 815791.82418,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 44377498.656,
+        "lateral_loss_kg": 121898719.61,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 30600.895571,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42344.62312,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 742370560.0,
+        "mean_delta_t_degC": 1.2841292743
+      },
+      "trajectory_sha256": "767d46a137c4eead6a61a3c2f9638838b6ac61c50ec22ec5a581457f977f6b90",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "ec31846a87113fb524912ec557b303bf44ca1ec76e6250a0c54752f274f56562"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "d99ef7a43c753d93ad605002afee8948ff51cdc58f727c11427278a2373a19ce"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "389d4feb598d7adf1961458e1a4ac9d63c48a8be4c2214e9bec142334a343fe3"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "7ead3e5ba9152cf608cda3944d378984e251485333cbe318c9f8d3e057bbda1e"
+        },
+        "run.log": {
+          "size_bytes": 3144,
+          "sha256": "d511f433ca087ad13cb47fb5d4f54dd5cd722feffd00d3bbe2da8231023840b7"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2020",
+      "year": 2020,
+      "delta_t_degC": -0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 840489.70549,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 39746211.129,
+        "lateral_loss_kg": 104275156.92,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 30924.461124,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42739.825004,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 764845632.0,
+        "mean_delta_t_degC": 1.1356520173
+      },
+      "trajectory_sha256": "767d46a137c4eead6a61a3c2f9638838b6ac61c50ec22ec5a581457f977f6b90",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "202952b6a1be29a3bdd665b573ec4cc6a2e4b20679d1fffa67b2d177f25b3612"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "8478c65edb09b65c3708eb839817c1e6a227d7158f6a7feed3c72231235f29f4"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "a77475cbb956c1b06720a809774568ca0fcd4ffc5cd12d097986d6d7ea4afe44"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "f1a534606a6e1070f97fb5d8fa2b933c6c7476eeba054f5cfc439347b2a4ae9a"
+        },
+        "run.log": {
+          "size_bytes": 3145,
+          "sha256": "7fe314635b0f09665c4475e40e7ee5ee8a70ff7c6a815befce0faa39f18d1eb4"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2020",
+      "year": 2020,
+      "delta_t_degC": 0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 807316.3956,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 46097032.778,
+        "lateral_loss_kg": 127826373.1,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 30493.289972,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42204.364917,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 734657920.0,
+        "mean_delta_t_degC": 1.3335253137
+      },
+      "trajectory_sha256": "767d46a137c4eead6a61a3c2f9638838b6ac61c50ec22ec5a581457f977f6b90",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "e7107249d52c8b6c178a75dcd316b09d685bac4ec1f7ead608a08381d0672a37"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "c9c161fb1d64f50ec9062d4c6517ae853f00598d4eef5c6e716bd55fc04a7987"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "f886269b4cf80327158d23dae1802e15f30f7fc8a50edc77ae0eb40a741789d3"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "fa1fb642083bb60dfa85669c2c10d6dd7170bdc7d03d9ecef04dd18c40055338"
+        },
+        "run.log": {
+          "size_bytes": 3144,
+          "sha256": "48564d81d86f340850cf5ef17251475b5ef9bfec72927ec762ddfd3b4e2a86be"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2024",
+      "year": 2024,
+      "delta_t_degC": -0.05,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "returncode": 3,
+      "simulated_seconds": null,
+      "summary": null,
+      "trajectory_sha256": "2b8cf81805cdf30305377eee547234cb86e403dd4c1d3a4c2efb241d35e96a94",
+      "control_comparison": null,
+      "artifacts": {
+        "run.log": {
+          "size_bytes": 2310,
+          "sha256": "fe0b20dc87ea26655b57d1c9d310e41c9fcd9a99480f63a7517a4c6614450c0e"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2024",
+      "year": 2024,
+      "delta_t_degC": 0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 801597.46813,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 77043801.136,
+        "lateral_loss_kg": 101994195.34,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": -1396.3821341,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42971.90015,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 729453696.0,
+        "mean_delta_t_degC": 2.4879060036
+      },
+      "trajectory_sha256": "2b8cf81805cdf30305377eee547234cb86e403dd4c1d3a4c2efb241d35e96a94",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "faa77ec3ad3ecbd5e4e316ac986de42d3360b94bab9bba2f60bdb152097be4db"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "37be44aa0d71c88ea08df010bc2721e34c1912304e3979cc81252050418d76cc"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "f887aa8414fa0e31dfd29fb1a2d8f461621ca8c801c97f2b257d5138037796c4"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "72dd344c976c4faa29df9388c6f8cefae5b3df3cf3a1d16f1262d7090ddcf0ca"
+        },
+        "run.log": {
+          "size_bytes": 3151,
+          "sha256": "fd799230e77404893bb3f1968eb55264204091000a06b627843fc44a5ffd1bb8"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2024",
+      "year": 2024,
+      "delta_t_degC": -0.1,
+      "status": "INVALID_COOLING_TF",
+      "early_stop": "INVALID_COOLING_TF",
+      "returncode": 3,
+      "simulated_seconds": null,
+      "summary": null,
+      "trajectory_sha256": "2b8cf81805cdf30305377eee547234cb86e403dd4c1d3a4c2efb241d35e96a94",
+      "control_comparison": null,
+      "artifacts": {
+        "run.log": {
+          "size_bytes": 2221,
+          "sha256": "6f6c7eb119f6d536c6cbd69aae5c0d054973b2e81fd007ad6e8a5402b53c644e"
+        }
+      }
+    },
+    {
+      "case": "FJL_A_2024",
+      "year": 2024,
+      "delta_t_degC": 0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 795679.43736,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 77343666.265,
+        "lateral_loss_kg": 107057297.63,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": -1343.4157997,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 42866.798609,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 724068288.0,
+        "mean_delta_t_degC": 2.5365179437
+      },
+      "trajectory_sha256": "2b8cf81805cdf30305377eee547234cb86e403dd4c1d3a4c2efb241d35e96a94",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "eab7b68ea8d35c345a14a024bb5fb312a535f42270c0a4a29f9911245677a740"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "5187a18072cb0e92eb2ec62adb7341cfc3dfc3edaf35e69a79514046c8fce62a"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "232586fa363524ffb6c9d66ddf0ec3c57dcd986ce95a5517d62f03c574585062"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "d4422da97eca320fb96a74b7674b89c5e40cb32c19ae4dc545f7e56b097c503a"
+        },
+        "run.log": {
+          "size_bytes": 3151,
+          "sha256": "7c0f320a51b3815093ad9003723cedc70b953c911ae54ec4eb182acd930f0d61"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2024",
+      "year": 2024,
+      "delta_t_degC": -0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 532634.93626,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 96407624.991,
+        "lateral_loss_kg": 325244835.55,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 60299.6117,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 37261.345936,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 484697792.0,
+        "mean_delta_t_degC": 2.9216009335
+      },
+      "trajectory_sha256": "594862326b867c58c11bd89f16f356a721703087fe615a1350ae50c3ee5791bf",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "4be06a8360de93bddf05de21c55af83cdd4c3e4656fef6791ac1262b931a3ce5"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "709162a8518845c8ce480777a4967c37cd87b2477bf622797c4a38b823c1255b"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "56192a76ea1d2f32fa60519957a162482f42a9a52f0e60f5c8b3e2db43038acc"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "9d0e908352e1ff1fed746dbad64f2c2db75f9d38b29aa0954a83f4b5c1c3296c"
+        },
+        "run.log": {
+          "size_bytes": 3147,
+          "sha256": "02ef88dbbd93bcc38449539b8ba6787d9a1adedc87b96a955129620bdba552fe"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2024",
+      "year": 2024,
+      "delta_t_degC": 0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 517556.92308,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 100289973.01,
+        "lateral_loss_kg": 334969979.09,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 59916.317272,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 36989.619114,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 470976800.0,
+        "mean_delta_t_degC": 3.0213699498
+      },
+      "trajectory_sha256": "594862326b867c58c11bd89f16f356a721703087fe615a1350ae50c3ee5791bf",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "68bffbbf51b97432c4b4288ecd117c622127c005d2ebbe0329131d7cdd64579f"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "aee0b4aef5d4e6521af124efec03f93194963726ad207ff250046d6f029273f1"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "6a3d748ceaa32c7bfb08da70974261ab0658e3cfde331726fea6b3005da62f3c"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "c547fc9eecb6ca7274a08e5c366add212a88145a26787c7e0b8233deb6c64b39"
+        },
+        "run.log": {
+          "size_bytes": 3146,
+          "sha256": "3339fff1097eb9ffaf6c60f147b666b2a388d2b3fdc6fc15c6ca334c5d615482"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2024",
+      "year": 2024,
+      "delta_t_degC": -0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 537027.93846,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 94823468.153,
+        "lateral_loss_kg": 322835476.03,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 60380.089036,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 37309.147072,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 488695424.0,
+        "mean_delta_t_degC": 2.8716370537
+      },
+      "trajectory_sha256": "594862326b867c58c11bd89f16f356a721703087fe615a1350ae50c3ee5791bf",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "603b690235bdcc8dceeba73c83b5d5626a0b4c4317c5245128f2a485e8522198"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "7704787aae00a676a40a26d5691cab86b459c3141a0dea98f8a60db9425e8f77"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "49900ddeb009fb707e4969d900b6183ff3c19430fb94aea4e2b39d20ffa5924d"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "147a0534e965ae2ca8e009176dc1b9fa80a7fee0b0ac57fbb75c68d78731e508"
+        },
+        "run.log": {
+          "size_bytes": 3147,
+          "sha256": "80e2d99e83c8ff0bcc871c2b4bb8bc958a07dd0d6e01cb26063f749e5c4e4bbd"
+        }
+      }
+    },
+    {
+      "case": "NZ_A_2024",
+      "year": 2024,
+      "delta_t_degC": 0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 501449.14286,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 104562079.73,
+        "lateral_loss_kg": 345271121.02,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 59336.609608,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 36591.33587,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 456318720.0,
+        "mean_delta_t_degC": 3.0710466427
+      },
+      "trajectory_sha256": "594862326b867c58c11bd89f16f356a721703087fe615a1350ae50c3ee5791bf",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "de0ca71bd4e1ce706759cfbc62990beed703e7fb5dd2f3ad0c46cbfa7fba822a"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "b6614426ae410c0925b282c797c703a7416ebcb4b287038897a1efb6d2cbc25c"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "9bc27e6a3725c7620790cab20e73d40a266749b20fe7cdadc91133ddd6960409"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "3090f0e60368cb8e7b1feeaf267e49777bcb2ce57b00cd87871afbaed2cff264"
+        },
+        "run.log": {
+          "size_bytes": 3146,
+          "sha256": "2d5a6bd88883682a17f548f5c5b3a237ab7c1d5433a7b227977012956295d9fb"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2024",
+      "year": 2024,
+      "delta_t_degC": -0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 752016.24615,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 54128924.253,
+        "lateral_loss_kg": 169663454.47,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 26678.110524,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 40649.714638,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 684334784.0,
+        "mean_delta_t_degC": 1.495480498
+      },
+      "trajectory_sha256": "79d2428922458662b547978ea73e78701cadcd4bf029dd66746dc267ba60f423",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "aac3e3f4ff9d426b94d7c7301ecf03096b0e4f6d67f03498a91d739f39eb244d"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "aa45558c890653c1f3a7191d575a36d45a42a897733c509a3a400d53e176c34d"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "1be61fd08ce89dd337553e1c48fb1eb21268b03e35eaf3af20eff76c7494aa73"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "5a83b8071b2e8e9f6fa1c4edf3979e5528a664a94c49435671c7a9467cfc082a"
+        },
+        "run.log": {
+          "size_bytes": 3145,
+          "sha256": "b971687375272822ec425ec37cf4f44f688bdbe29fcc0a4470bd410532467ab2"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2024",
+      "year": 2024,
+      "delta_t_degC": 0.05,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 736939.25275,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 57780826.693,
+        "lateral_loss_kg": 179575997.18,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 26426.758073,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 40393.034051,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 670614720.0,
+        "mean_delta_t_degC": 1.594354357
+      },
+      "trajectory_sha256": "79d2428922458662b547978ea73e78701cadcd4bf029dd66746dc267ba60f423",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "ac7093dce99d62f9f991489e7b7b9e08d4bc3cc2c828b9b3585d049cf0e05854"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "809f805064a435bb2590e47407ac6baab1332ac7e5efbe7202c7e68215f13224"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "c88d113d6864baef8e85d60a83c7c43767e6d3cf7c8f1f2fbacc9b9059a231f1"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "c32f4d1c7f2e21e6be9ca305be96389da3bbbfc65c2e2d4c83ee21ee6324a2ae"
+        },
+        "run.log": {
+          "size_bytes": 3144,
+          "sha256": "2a129819ad521e57d4b67455c956bc195a3791e0f4cd87b7d35fdb8bdc761a49"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2024",
+      "year": 2024,
+      "delta_t_degC": -0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 758318.13626,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 52890551.443,
+        "lateral_loss_kg": 165215140.83,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 26783.832578,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 40737.173397,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 690069504.0,
+        "mean_delta_t_degC": 1.4458238034
+      },
+      "trajectory_sha256": "79d2428922458662b547978ea73e78701cadcd4bf029dd66746dc267ba60f423",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "ce8443ffd60c899f69f548e498a569bf9d1a3af54535cfd51a79e5d174da02f7"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "a02668a55caa68b0fa514a3586eb23cbf77cff47c4bd6aa0a219cec9121abd3d"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "afad8cadab478ba9e309e90e011c153b688ea64e08de497a08193abf2b6916b4"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "f80cb7b865b26ff5cd80a9452f932f43662da510d6b361a57c29451ee2c239b5"
+        },
+        "run.log": {
+          "size_bytes": 3145,
+          "sha256": "4989b53aba14ba8526f9acf9485041406346ae673978e2c1ad771b15f565edbd"
+        }
+      }
+    },
+    {
+      "case": "NZ_B_2024",
+      "year": 2024,
+      "delta_t_degC": 0.1,
+      "status": "COMPLETE",
+      "early_stop": null,
+      "returncode": 0,
+      "simulated_seconds": 2592000.0,
+      "summary": {
+        "final_volume_m3": 725110.29451,
+        "initial_volume_m3": 1000000.0,
+        "basal_loss_kg": 60779682.447,
+        "lateral_loss_kg": 187230550.59,
+        "surface_loss_kg": 0.0,
+        "vapor_loss_kg": 26205.881322,
+        "wave_loss_kg": 0.0,
+        "mean_wetted_area_m2": 40153.617854,
+        "simulated_seconds": 2592000.0,
+        "final_mass_kg": 659850368.0,
+        "mean_delta_t_degC": 1.6433758929
+      },
+      "trajectory_sha256": "79d2428922458662b547978ea73e78701cadcd4bf029dd66746dc267ba60f423",
+      "control_comparison": null,
+      "artifacts": {
+        "_run.nc": {
+          "size_bytes": 229688,
+          "sha256": "946e383d2dff6fc45270410abd00a241df9c3197746b0a30b4cc2f38fe7643ec"
+        },
+        "_forces.csv": {
+          "size_bytes": 411310,
+          "sha256": "a66e94c68bba9b9a312a51b1eb60af02e4d01358e510f3b2cf1f1a4a4017d56c"
+        },
+        "_energy.csv": {
+          "size_bytes": 260598,
+          "sha256": "0407ab4f7fac7df11dffe6436e573e64cf2c297e3140d87b4f49268b61c0771d"
+        },
+        "_voxel.nc": {
+          "size_bytes": 228003304,
+          "sha256": "fc8e3749c3328e7cd56e43614da5a3d3fafbc1af8bc19faf417b1cc21eb18a5b"
+        },
+        "run.log": {
+          "size_bytes": 3144,
+          "sha256": "2186cba3eedca4ef9089e4dd4c94a8264a14e7e92ccf7ba3cd7126285878502c"
+        }
+      }
+    }
+  ],
+  "post_run_provenance_supplement": {
+    "path_local": "data/validation/stage13/primary_30d_v2/provenance_supplement.json",
+    "sha256": "ac19c9d320c9873b4b0947a316c1c2723cfdf369d2cdf189db3a23eb76d7b8ec",
+    "input_files": [
+      {
+        "path": "data/input/processed/grid/grid.nc",
+        "actual_size_bytes": 325069,
+        "mtime_utc": "2026-10-14T23:13:29.707265+00:00",
+        "mtime_precedes_matrix_start": true,
+        "sha256": "6c2c35e459c9638e21e1e04da5d65f0a84007fe253c642196954848f2529ccba"
+      },
+      {
+        "path": "data/input/reanalysis/era5/2020/era5_2020_daily.nc",
+        "manifest_size_bytes": 145006334,
+        "actual_size_bytes": 145006334,
+        "mtime_utc": "2026-11-08T12:25:27.588455+00:00",
+        "mtime_precedes_matrix_start": true,
+        "sha256": "a2eff9992595993f98937b0c8af8f8e01188fc40614710596b5d3d5437ce90ce"
+      },
+      {
+        "path": "data/input/reanalysis/era5/2024/era5_2024_daily.nc",
+        "manifest_size_bytes": 146399595,
+        "actual_size_bytes": 146399595,
+        "mtime_utc": "2026-11-08T12:25:35.900454+00:00",
+        "mtime_precedes_matrix_start": true,
+        "sha256": "329efa496a6ca363da05de7e554caa6f0ca5fa179bb4c212e019fb4d6533fbeb"
+      },
+      {
+        "path": "data/input/reanalysis/glorys/2020/glorys12_barents_2020_daily.nc",
+        "manifest_size_bytes": 6906263783,
+        "actual_size_bytes": 6906263783,
+        "mtime_utc": "2026-11-02T12:46:19.372286+00:00",
+        "mtime_precedes_matrix_start": true,
+        "sha256": "c00feb218279f2d2ba510eacf831993aae1b7f0442e66de851fd34d0080e5d3f"
+      },
+      {
+        "path": "data/input/reanalysis/glorys/2024/glorys12_barents_2024_daily.nc",
+        "manifest_size_bytes": 6882981632,
+        "actual_size_bytes": 6882981632,
+        "mtime_utc": "2026-11-08T12:36:06.500349+00:00",
+        "mtime_precedes_matrix_start": true,
+        "sha256": "fc85f053374e676259a4c0c677a1997e7ed34be5753725b706b40f1defa8ef0e"
+      },
+      {
+        "path": "data/input/static/glorys_static_barents.nc",
+        "actual_size_bytes": 13497896,
+        "mtime_utc": "2026-10-29T20:53:07.254664+00:00",
+        "mtime_precedes_matrix_start": true,
+        "sha256": "31383877fdd9ff98c658b3c5d86b5de1f392e757d4c92ec95bcdde7f7066ffdc"
+      }
+    ],
+    "trajectory_files": [
+      {
+        "case": "FJL_A_2020",
+        "kind": "source_forces_csv",
+        "path": "data/validation/stage12.20/final/FJL_A_2020/run.nc_forces.csv",
+        "sha256": "fdef1532a64b2e8e554149da381c5e347d104826512b6a03512e2c4fa1480208",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "FJL_A_2020",
+        "kind": "exported_track_csv",
+        "path": "data/validation/stage13/primary_30d_v2/tracks/FJL_A_2020_30d_uvw.csv",
+        "sha256": "0fede49320a02c493a027b1b09854db22bfe47476e8458e191dfa25e320e504c",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_A_2020",
+        "kind": "source_forces_csv",
+        "path": "data/validation/stage12.20/final/NZ_A_2020/run.nc_forces.csv",
+        "sha256": "40d94bcc46c7fa6f7a80cd4a7862eb9100f3ce7f5a28ab61f1741c386c55f1da",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_A_2020",
+        "kind": "exported_track_csv",
+        "path": "data/validation/stage13/primary_30d_v2/tracks/NZ_A_2020_30d_uvw.csv",
+        "sha256": "12ae91c54027e4df0bc40ab9893d958f546f9137cae62e9c6df5b0271676bcf5",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_B_2020",
+        "kind": "source_forces_csv",
+        "path": "data/validation/stage12.20/final/NZ_B_2020/run.nc_forces.csv",
+        "sha256": "ec4b7a63db05e6719a3b3c0784eba35c75c18f6ece47cd2c7550669c8d3064f6",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_B_2020",
+        "kind": "exported_track_csv",
+        "path": "data/validation/stage13/primary_30d_v2/tracks/NZ_B_2020_30d_uvw.csv",
+        "sha256": "767d46a137c4eead6a61a3c2f9638838b6ac61c50ec22ec5a581457f977f6b90",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "FJL_A_2024",
+        "kind": "source_forces_csv",
+        "path": "data/validation/stage12.20/final/FJL_A_2024/run.nc_forces.csv",
+        "sha256": "598dd954c7d054c11b7341dd4c317e22f96c61dce4998f9e26d6a70a26b25028",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "FJL_A_2024",
+        "kind": "exported_track_csv",
+        "path": "data/validation/stage13/primary_30d_v2/tracks/FJL_A_2024_30d_uvw.csv",
+        "sha256": "2b8cf81805cdf30305377eee547234cb86e403dd4c1d3a4c2efb241d35e96a94",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_A_2024",
+        "kind": "source_forces_csv",
+        "path": "data/validation/stage12.20/final/NZ_A_2024/run.nc_forces.csv",
+        "sha256": "8e147f2fd5f9b949b35f3fcac8e594d234d8fbf2a02e6251b80d02eff22c7df5",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_A_2024",
+        "kind": "exported_track_csv",
+        "path": "data/validation/stage13/primary_30d_v2/tracks/NZ_A_2024_30d_uvw.csv",
+        "sha256": "594862326b867c58c11bd89f16f356a721703087fe615a1350ae50c3ee5791bf",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_B_2024",
+        "kind": "source_forces_csv",
+        "path": "data/validation/stage12.20/final/NZ_B_2024/run.nc_forces.csv",
+        "sha256": "de86320aa4715122be776a412d48fd7070c9bc5aba60895647b67bab255752dd",
+        "matches_run_manifest": true
+      },
+      {
+        "case": "NZ_B_2024",
+        "kind": "exported_track_csv",
+        "path": "data/validation/stage13/primary_30d_v2/tracks/NZ_B_2024_30d_uvw.csv",
+        "sha256": "79d2428922458662b547978ea73e78701cadcd4bf029dd66746dc267ba60f423",
+        "matches_run_manifest": true
+      }
+    ],
+    "duplicate_batch_v1": {
+      "manifest_sha256": "5237fd1676831901b67d266254cf10222126174ea686c04b8768c98cd90cbcc7",
+      "same_run_keys_statuses_summaries_and_non_log_output_hashes": true,
+      "non_log_artifact_comparisons": 108,
+      "not_an_independent_sample": true,
+      "v1_window_utc": [
+        "2026-12-10T13:10:34.676408+00:00",
+        "2026-12-10T16:48:24.663241+00:00"
+      ],
+      "execution_windows_overlap": true,
+      "analysis_policy": "Use v2 once; do not pool v1 as a replicate."
+    },
+    "output_artifact_verification": {
+      "non_snapshot_paths_sizes_and_sha256_verified": 111,
+      "snapshot_paths_and_sizes_verified": 27,
+      "snapshot_sha256_recomputed": false,
+      "snapshot_sha256_cross_compared_between_v1_v2": true
+    },
+    "source_file_sha256_at_audit": {
+      "app/iceberg_run.f90": "a830f3a86821e013a1d61e62197a8b76403a76516773e66bc0b77f865fe28e75",
+      "src/iceberg.f90": "f9fcfec6b7edd2a637b460edaddac934ffb5c16f483f0829a05f645015625600",
+      "python/validation/stage13_run_primary_matrix.py": "08a6bdec4b6b2e1851fcb989162303a6176b566b8b1ede7937a44f5224db0118",
+      "python/validation/stage13_prepare_tracks.py": "55cc3013cc6b9b879a6f3b5228cbfeac794e073f79472624e7ae3624940448af",
+      "python/analysis/stage13_primary_matrix.py": "88679f0d2bb52b41ca7af7d75ea02be790bffbd6075e170ac430f4e0315c7cce"
+    }
+  },
+  "checksum_note": "Output SHA-256 values are copied from the original execution manifest; the post-run supplement records which files were rehashed and which snapshot hashes were cross-compared."
+}

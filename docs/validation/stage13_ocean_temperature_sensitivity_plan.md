@@ -1,6 +1,7 @@
 # Stage 13 Plan — Controlled Ocean-Temperature Sensitivity
 
-**Date:** 2026-12-10  
+**Date:** 2026-12-10
+
 **Status:** ACTIVE — two prescribed-track arms are complete. The 30-day
 primary report is archived in
 [`../wiki/stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md`](../wiki/stages/stage13/stage13_primary_30d_fixed_track_sensitivity.md);
@@ -10,7 +11,8 @@ The track-end batch `primary_track_end_v4` completed with six passing controls,
 15 valid perturbations (including two curated near-zero melt-outs), and 9
 rejected cooling cells under D-86/D-87; 21 valid output rows include the
 controls. Reduced common cooling levels and the optional
-free-drift arm have not been run.  
+free-drift arm have not been run.
+
 **Stage 12 handoff:** [`../wiki/stages/stage12/stage12_closeout.md`](../wiki/stages/stage12/stage12_closeout.md)
 
 ## 1. Question and scope

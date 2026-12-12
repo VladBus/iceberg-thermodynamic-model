@@ -1,10 +1,13 @@
 # Stage 13 — Primary 30-day Prescribed-Track Temperature Sensitivity
 
-**Date:** 2026-12-10  
+**Date:** 2026-12-10
+
 **Status:** COMPLETED — primary fixed-track arm, partial scenario grid; overall
-Stage 13 remains ACTIVE.  
+Stage 13 remains ACTIVE.
+
 **Classification:** B — sensitivity of the current working model; not
-observational validation.  
+observational validation.
+
 **Run source commit:** `79c4e8b78fa825a00a1b0094832a00e16d3c8ba5`; the worktree
 was dirty. The executable SHA-256 is recorded in the local run manifest.
 

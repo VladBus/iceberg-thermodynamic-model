@@ -1,8 +1,10 @@
 # Stage 13 — Track-End Lifetime Extension on Prescribed Stage 12.20 Trajectories
 
-**Date:** 2026-12-12  
+**Date:** 2026-12-12
+
 **Status:** COMPLETED — track-end arm. The overall Stage 13 study remains
-ACTIVE for optional free-drift and reduced-cooling follow-ups.  
+ACTIVE for optional free-drift and reduced-cooling follow-ups.
+
 **Classification:** B — model sensitivity under prescribed reanalysis forcing;
 not observational validation.
 

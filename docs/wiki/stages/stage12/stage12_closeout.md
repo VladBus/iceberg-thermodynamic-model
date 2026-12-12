@@ -1,7 +1,9 @@
 # Stage 12 Closeout — Scope Boundary and Stage 13 Handoff
 
-**Date:** 2026-12-10  
-**Status:** **CLOSED WITH DOCUMENTED LIMITATIONS**  
+**Date:** 2026-12-10
+
+**Status:** **CLOSED WITH DOCUMENTED LIMITATIONS**
+
 **Evidence set:** Stage 12 reports through 12.22d; see this directory's
 [`README.md`](README.md).
 
